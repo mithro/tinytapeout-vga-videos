@@ -1,0 +1,21 @@
+id: ttcad25a/tt_um_vga_cbtest
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: ttcad25a_tt_um_vga_cbtest_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 453512dbc337401b9095f224908eb3df
+distinct:
+453512dbc337401b9095f224908eb3df
+runs:
+0 3596 0 2073610 0

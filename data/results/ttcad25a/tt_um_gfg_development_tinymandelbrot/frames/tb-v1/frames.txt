@@ -1,0 +1,24 @@
+id: ttcad25a/tt_um_gfg_development_tinymandelbrot
+status: unstable-sync
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 800
+height: 600
+mode: 800x600@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 2031616
+frame_clocks: 663168
+frames: 2277
+distinct_frames: 2
+store: ttcad25a_tt_um_gfg_development_tinymandelbrot_tb-v1_frames.rgb6.zst
+store_length: 960000
+store_xxh3_128: a0b22488ba4392304a2afe91428d7653
+distinct:
+86234539e0ca9597579106bc1a14f761
+0d3da3ddae13f9db819ec6963f9ab3da
+runs:
+0 109 0 2657961 0
+109 1 1 74943273 0
+110 2167 0 76932777 0

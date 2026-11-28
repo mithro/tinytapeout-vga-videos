@@ -2,16 +2,20 @@
   "id": "ttcad25a/tt_um_a1k0n_vgadonut",
   "shuttle": "ttcad25a",
   "macro": "tt_um_a1k0n_vgadonut",
-  "started": "2026-09-17T00:35:08+00:00",
+  "started": "2026-11-28T16:21:53+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.2,
-    "build": 14.0,
-    "simulate": 1208.6,
-    "encode": 378.2
+    "fetch": 1.4,
+    "build": 28.6,
+    "simulate": 1402.7,
+    "derive": 93.5,
+    "encode": 1154.8,
+    "publish": 5.3
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst",
+    "sha256": "2495c15311882820f62b0c8970affd06d34a770ed833ffe3c00f1c35c9863b92",
+    "bytes": 167330036,
+    "blocks": 195,
+    "clocks": 2883800936,
+    "uo_out_xxh3_128": "a726d0c1f6c407f4196e013ee541c076",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3597,
+      "distinct_frames": 3597,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.90625,
+      "window": {
+        "exact": false,
+        "frame_clocks": 800625,
+        "mode_frame_clocks": 800625,
+        "outside": 1220,
+        "suggested_offset": [
+          0,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3597,
+      "distinct_frames": 3597,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.90625,
+      "window": {
+        "exact": false,
+        "frame_clocks": 800625,
+        "line_clocks": 1525,
+        "lines": 525,
+        "mode_line_clocks": 1600,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "2495c15311882820f62b0c8970affd06d34a770ed833ffe3c00f1c35c9863b92",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 98.556,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 48000000,
     "first_sync_clock": 11,
+    "capture_after_clock": 3211264,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 1525,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 2883800936,
     "sim_seconds": 60.079,
-    "wall_seconds": 1208.6,
-    "clocks_per_wall_second": 2386164,
+    "wall_seconds": 1402.6,
+    "clocks_per_wall_second": 2055969,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -65,50 +129,47 @@
   },
   "videos": {
     "ttcad25a_tt_um_a1k0n_vgadonut_10s.mp4": {
-      "bytes": 16187920,
-      "sha256": "6ef33630dac88cbb492fef22b5d406ead10aabee06749fe414608915b02ae23d"
+      "bytes": 16161749,
+      "sha256": "50569f0bc7ec7659bb42ac0b104c16dac4552651de45dfbac85e410aafb499fd"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_10s.webm": {
       "bytes": 12850637,
-      "sha256": "c7e169690438d71e16946159a839ae42da24fe0470eddff988b3f0be1827f33b"
+      "sha256": "ee49cfccc48239fd70771063cc87447a0f182376414692eec8cdcef92640a34b"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_30s.mp4": {
-      "bytes": 46190668,
-      "sha256": "8f5c5c787c9559e6ebc1184a24eb897daef60bcca1793e31b8b9a1f80063227a"
+      "bytes": 46192198,
+      "sha256": "e88ae4f4ac54c457f130b64fb23b414301fc17bbc766d56dfee93d13b444ab04"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_30s.webm": {
       "bytes": 38557990,
-      "sha256": "56f281963d01600b05e3e856bef3e2f56c1c80523c932f49ebd3496805078acc"
+      "sha256": "eee7c9cee1c0cc46d42d6d8bfb0129783c9c0178d8c5626965e0f050e7a2681a"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4": {
-      "bytes": 91107855,
-      "sha256": "1cf7a8808cff8ed2bd2a2c30fc9b01d21594dac7ecee78ae86d93f7caf2a927b"
+      "bytes": 91098818,
+      "sha256": "da7c038ad20cbac154c5e7cf2836b43cd778c226f811339c572f7dfbfe78180c"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_60s.webm": {
       "bytes": 76567166,
-      "sha256": "3035f432fadc34c472c12b91aef1b3a2e59c9da8f8990b85862a371753642f02"
+      "sha256": "6381b6561c8defb1984f10f3634b01a7cc9f8e74ce8e47c39169a78c4e4d13ca"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_contact.png": {
-      "bytes": 942457,
-      "sha256": "8b33f92db00874623791c6e4e448a0ab0c231bc7852d52eef062aaa83456ddb2"
+      "bytes": 943561,
+      "sha256": "32ed03ec25fa64c0218ac52fa210b18ee4eab071e9e85dd9ea9736b808dff661"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_poster.png": {
-      "bytes": 190515,
-      "sha256": "e5fee0c6e0576fa68105f10b78826d2be3dd4d161907be75a1eddd1a3b15f527"
+      "bytes": 189783,
+      "sha256": "612cad58ba27879bb5b5175f50759373d588c6503ca86b691d7e4766302509e2"
     },
     "ttcad25a_tt_um_a1k0n_vgadonut_preview.gif": {
-      "bytes": 1792298,
-      "sha256": "476b16861fe4c20b9d91d4b6b509235fdc7b0d22d9adc5eb2cfdc842e7bcab3e"
+      "bytes": 1807296,
+      "sha256": "e18cea2eb21f152f6557d36436e8e0cc85c03e702062d1cb4f848d91d0c3ead9"
     }
   },
-  "build_log_tail": "ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/tt_um_a1k0n_vgadonut.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/vgadonut.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/cordic2step.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/donuthit.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/cordic3step.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/step3vec.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/donut.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.323 MB sources in 575 modules, into 0.179 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 13.895 s (elab=0.030, cvt=0.034, bld=13.793); cpu 0.102 s on 1 threads; allocated 27.953 MB\n[exit 0]\n",
-  "sim_log_tail": "\n$ /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/build/Vtop --clock-hz 48000000 --seconds 60.0 --calib-seconds 1.0 --out /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg\ntb: sync at clock 3211264: line 1525 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.906 clk/px, 640x480 @ 59.953 fps\ntb: ok: 3597 frames (3597 distinct, 0 uniform, 14 colours, 22.846% of pixels change per frame, 99.8% ever), 2883800936 clocks in 1208.6s wall (2.39 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:01:52+00:00",
+  "build_log_tail": "dic3step.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/step3vec.v /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/repo/src/donut.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.323 MB sources in 575 modules, into 0.179 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 28.376 s (elab=0.156, cvt=0.082, bld=28.024); cpu 0.312 s on 1 threads; allocated 28.066 MB\n[exit 0]\n",
+  "sim_log_tail": "ls/ffmpeg/bin/ffmpeg --trace /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst --meta project=ttcad25a/tt_um_a1k0n_vgadonut --meta override=none --meta simulator=Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod) --meta harness=59f0c3ec757cf23f\ntb: sync at clock 3211264: line 1525 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.906 clk/px, 640x480 @ 59.953 fps\ntb: ok: 3597 frames (3597 distinct, 0 uniform, 14 colours, 22.846% of pixels change per frame, 99.8% ever), 2883800936 clocks in 1402.6s wall (2.06 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_a1k0n_vgadonut/ttcad25a_tt_um_a1k0n_vgadonut_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst -> /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch (stem ttcad25a_tt_um_a1k0n_vgadonut, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 48000000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 5767601872\nclocks: 2883800936\nblocks: 195\ntable_rebuilt: 0\nopen.project: ttcad25a/tt_um_a1k0n_vgadonut\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 3211264\nclose.status: ok\nclose.frames: 3597\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst --out /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch --name ttcad25a_tt_um_a1k0n_vgadonut --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ttcad25a_tt_um_a1k0n_vgadonut_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: a726d0c1f6c407f4196e013ee541c076\nderive done: error None, tb_v1_check match, pngs 7194 written, 0 linked, cpu 98.56 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttcad25a/tt_um_a1k0n_vgadonut/scratch/ /backups/ttvga-staging/ttcad25a_tt_um_a1k0n_vgadonut.new/\n",
+  "finished": "2026-11-28T17:06:41+00:00",
   "verdict": "ok",
-  "reason": "3597 distinct frames of 3597 (640x480@60, 640x480, 60.0 fps, 22.85% of pixels change per frame, 14 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "3597 distinct frames of 3597 (640x480@60, 640x480, 60.0 fps, 22.85% of pixels change per frame, 14 colours)"
 }
