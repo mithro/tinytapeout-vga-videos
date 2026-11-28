@@ -10,7 +10,7 @@ Project list and metadata come from
 the simulator conventions come from the
 [Tiny Tapeout VGA Playground](https://github.com/TinyTapeout/vga-playground).
 
-Status: all projects with a VGA output are simulated, and the clips, the frames and the traces are published at
+Status: every project whose pinout matches the Tiny VGA Pmod (440) has been run, and 408 have clips ([docs/status.md](docs/status.md)). The clips, the frames and the traces are published at
 <https://data.wafer.space/big-storage/tinytapeout-vga-videos/> ([docs/publishing.md](docs/publishing.md)). The latest
 full re-run is [docs/reports/2026-11-rerun.md](docs/reports/2026-11-rerun.md). See [PROGRESS.md](PROGRESS.md) for the work log
 and [the design](docs/superpowers/specs/2026-09-15-vga-videos-design.md) for the design.
