@@ -202,7 +202,8 @@ re-run that had changed nothing changed 74 of 408 60 s MP4s and every WebM
   TrackUIDs that refer to them: 16 bytes differ between two WebMs of the same
   VP9 stream, 32 with an audio track. Every command that writes an MP4 or WebM,
   encode or stream copy, carries `-fflags +bitexact -flags +bitexact`, which
-  also drops the libavformat version tags. It also makes the AAC encoder use
+  also drops the libavformat version tags from the MP4 (the WebM keeps its
+  `SOFTWARE=Lavf...` tag, copied from the capture). It also makes the AAC encoder use
   its C float code instead of SIMD: the AAC bytes change once, the decoded audio
   differs by 161 dB PSNR (nothing audible), and the output no longer depends on
   the CPU. The x264 version and options SEI stays, as it is the same on every
@@ -219,12 +220,12 @@ bytes.
 Measured on a 60 s noisy clip at the bit rate ceiling, 640x480 scaled to
 1280x960, with the production arguments:
 
-| Limit                    | Auto threads | `-threads 1` |
-| ------------------------ | -----------: | -----------: |
-| `CPUQuota=200%` scope    | 353 s       | 314 s        |
-| Two cores, noisy clip    | 161 s        | 287 s, 304 s |
-| Two cores, busy clip     | 86 s         | 143 s        |
-| Two cores, light clip    | 29 s         | 46 s         |
+| CPU limit             | Clip  | Auto threads | `-threads 1` |
+| --------------------- | ----- | -----------: | -----------: |
+| `CPUQuota=200%` scope | noisy | 353 s        | 314 s        |
+| Two cores             | noisy | 161 s        | 287 s, 304 s |
+| Two cores             | busy  | 86 s         | 143 s        |
+| Two cores             | light | 29 s         | 46 s         |
 
 The job scope limits ffmpeg to `CPUQuota=200%`, and there x264 still starts 30
 threads, which the quota throttles to two cores; one thread was no slower. Pinned
@@ -233,15 +234,18 @@ to two cores, the best case for threads, one thread adds 17 to 143 s per project
 ### What it does to the harness key
 
 `HARNESS_VERSION` is a hash of the git tree of [`ttvga/harness`](../ttvga/harness)
-and `ttvga/tools.toml`, computed by `harness_version` in
-[`ttvga/remote.py`](../ttvga/remote.py), and `encode.py` is in that tree. This
-change takes the key from `59f0c3ec757cf23f` to `5bb44f2291e6a8b5`. The published
-results carry the old key, so `--redo-unless-harness 5bb44f2291e6a8b5` runs all
-408 projects again. That is a full re-simulation, not a re-encode: about 129
-job-hours, 5.4 h at 24 jobs. Every published sha256 changes once, AAC included.
-Any further edit under `ttvga/harness` changes the key again. Push the new
-harness to the host only after the publish steps of the current campaign are
-finished, or one campaign would mix two harnesses.
+and the blob of [`ttvga/tools.toml`](../ttvga/tools.toml), computed by
+[`harness_version()`](../ttvga/remote.py) in `ttvga/remote.py`, and `encode.py` is
+in that tree, so this change gives the harness a new key. Read the current one
+from the `harness` field of a project's `result.json`, from `harness/HARNESS_VERSION`
+on the host (written by `tt-vga sync`), or by calling `harness_version()`. The
+Task 23 results carry the old key, `59f0c3ec757cf23f`, so
+`--redo-unless-harness <the new key>` runs all 408 projects again. That is a full
+re-simulation, not a re-encode: about 129 job-hours, 5.4 h at 24 jobs. Every
+published sha256 changes once, AAC included. Any further edit under
+`ttvga/harness` or `ttvga/tools.toml` changes the key again. Push the new harness
+to the host only after the publish steps of the current campaign are finished, or
+one campaign would mix two harnesses.
 
 ### The test
 
