@@ -131,11 +131,17 @@ def compare(repo: Path, base: str, results: Path) -> dict:
             if not new.is_file():
                 rep["missing"].append(pid)
                 continue
+            errors, old_hf, new_hf = [], None, None
             try:
                 old_hf = read_base(repo, base, prefix, pid, Path(scratch))
-                new_hf = read_hash_file(new)
             except (FormatError, OSError, ValueError, subprocess.CalledProcessError) as e:
-                rep["unreadable"].append({"id": pid, "error": f"{type(e).__name__}: {e}"})
+                errors.append(f"base: {type(e).__name__}: {e}")
+            try:
+                new_hf = read_hash_file(new)
+            except (FormatError, OSError, ValueError) as e:
+                errors.append(f"new: {type(e).__name__}: {e}")
+            if errors:
+                rep["unreadable"].append({"id": pid, "error": "; ".join(errors)})
                 continue
             for key, (x, y) in header_diffs(old_hf, new_hf).items():
                 rep["header_diffs"].setdefault(key, []).append({"id": pid, "base": x, "new": y})

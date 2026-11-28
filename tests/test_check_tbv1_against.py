@@ -212,3 +212,25 @@ def test_new_project_with_wrong_state_fails(chk, repo, capsys):
     put(repo, "tt06/new", result={**GOOD, "tb_v1": {"state": "stale"}})
     rc, _ = run(chk, repo, capsys)
     assert rc == 1
+
+
+def test_unreadable_names_the_new_side(chk, repo, capsys):
+    (repo / "data/results/tt05/a/frames/tb-v1" / NAME).write_text("garbage\n")
+    _, out = run(chk, repo, capsys)
+    assert "tt05/a: new: FormatError" in out
+
+
+def test_unreadable_names_the_base_side(chk, tmp_path, framesfile, capsys):
+    r = tmp_path / "badbase"
+    r.mkdir()
+    git(r, "init", "-q")
+    git(r, "config", "user.email", "t@example.com")
+    git(r, "config", "user.name", "t")
+    put(r, "tt05/a")
+    (r / "data/results/tt05/a/frames/tb-v1" / NAME).write_text("garbage\n")
+    git(r, "add", "-A")
+    git(r, "commit", "-q", "-m", "bad base")
+    put(r, "tt05/a")
+    rc, out = run(chk, r, capsys)
+    assert rc == 1
+    assert "tt05/a: base: FormatError" in out
