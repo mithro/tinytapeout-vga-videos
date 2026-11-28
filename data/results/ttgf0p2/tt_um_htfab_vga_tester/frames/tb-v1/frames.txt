@@ -1,0 +1,19 @@
+id: ttgf0p2/tt_um_htfab_vga_tester
+status: no-sync
+sampler: tb-v1
+sampler_status: no-sync
+pixel_format: rgb6
+width: 0
+height: 0
+mode: unknown
+clock_hz: 64000000
+clocks_per_pixel: 1
+capture_after_clock: 64000000
+frame_clocks: 0
+frames: 0
+distinct_frames: 0
+store: ttgf0p2_tt_um_htfab_vga_tester_tb-v1_frames.rgb6.zst
+store_length: 0
+store_xxh3_128: 99aa06d3014798d86001c324468d497f
+distinct:
+runs:

@@ -1,0 +1,26 @@
+id: ttgf0p2/tt_um_htfab_asicle2
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 2
+store: ttgf0p2_tt_um_htfab_asicle2_tb-v1_frames.rgb6.zst
+store_length: 614400
+store_xxh3_128: 18995620ba54171506cadb3169a00597
+distinct:
+0029643de4b103cae86f304fafe06042
+8f5b667cda413b67fc33091de7d0d675
+runs:
+0 596 0 2073610 0
+596 419 1 252393610 0
+1015 630 0 428373610 0
+1645 838 1 692973610 0
+2483 1113 0 1044933610 0
