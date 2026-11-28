@@ -15,7 +15,8 @@ values); projects new in the work tree. Header differences are listed apart, by 
 with `status` and `sampler_status` shown first and apart from the others. Nothing is
 filtered out of the report.
 
-Exit 0 only if every base project is identical with check and state correct; else 1.
+Exit 0 only if every base project has identical hash lines and a correct check and state; else 1.
+"Identical" is about the hash lines alone; a wrong check or state is listed apart and still fails.
 Header differences and new projects are reported but do not change the exit code.
 """
 
@@ -141,12 +142,12 @@ def compare(repo: Path, base: str, results: Path) -> dict:
                 k, x, y = first_difference(old_hf.hashes, new_hf.hashes)
                 rep["hash_differs"].append({"id": pid, "frame": k, "base": x, "new": y,
                                             "base_frames": len(old_hf.hashes), "new_frames": len(new_hf.hashes)})
-            elif not wrong:
+            else:
                 rep["identical"].append(pid)
         for pid in sorted(set(work_ids) - set(base_ids)):
             rep["new_projects"].append({"id": pid, "check": check_result(results / pid / "result.json") or "ok"})
     bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"]
-    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0
+    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0  # check_wrong is in bad
     return rep
 
 
@@ -164,7 +165,7 @@ def render(rep: dict) -> str:
         L.append(f"{title} ({len(items)})")
         L.extend("  " + fmt(i) for i in items)
 
-    section("identical", rep["identical"], str)
+    section("hash lines identical", rep["identical"], str)
     section("hash lines differ", rep["hash_differs"],
             lambda d: f"{d['id']}: first differing frame {d['frame']}: base {d['base']} new {d['new']}"
                       f" (frames: base {d['base_frames']} new {d['new_frames']})")

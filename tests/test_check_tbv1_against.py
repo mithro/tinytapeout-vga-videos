@@ -182,3 +182,10 @@ def test_json_output(chk, repo, capsys, tmp_path):
     assert data["hash_differs"][0]["id"] == "tt05/b"
     assert data["hash_differs"][0]["frame"] == 1
     assert data["new_projects"][0]["id"] == "tt06/new"
+
+
+def test_wrong_check_still_lists_identical_hashes(chk, repo, capsys):
+    put(repo, "tt05/a", result={**GOOD, "tb_v1_check": "mismatch"})
+    rc, out = run(chk, repo, capsys)
+    assert rc == 1
+    assert "hash lines identical (3)" in out
