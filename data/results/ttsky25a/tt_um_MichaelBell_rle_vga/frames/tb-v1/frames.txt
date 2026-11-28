@@ -1,0 +1,21 @@
+id: ttsky25a/tt_um_MichaelBell_rle_vga
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@75
+clock_hz: 24000000
+clocks_per_pixel: 0.9523809523809523
+capture_after_clock: 1245184
+frame_clocks: 400000
+frames: 3600
+distinct_frames: 1
+store: ttsky25a_tt_um_MichaelBell_rle_vga_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: f356f76a71c18f05221f2123042fb5ce
+distinct:
+f356f76a71c18f05221f2123042fb5ce
+runs:
+0 3600 0 1605609 0

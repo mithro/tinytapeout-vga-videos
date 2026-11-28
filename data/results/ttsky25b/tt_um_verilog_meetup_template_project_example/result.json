@@ -2,16 +2,20 @@
   "id": "ttsky25b/tt_um_verilog_meetup_template_project_example",
   "shuttle": "ttsky25b",
   "macro": "tt_um_verilog_meetup_template_project_example",
-  "started": "2026-09-17T01:05:09+00:00",
+  "started": "2026-11-28T17:20:54+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.5,
-    "build": 18.3,
-    "simulate": 663.2,
-    "encode": 160.7
+    "fetch": 1.4,
+    "build": 19.3,
+    "simulate": 715.2,
+    "derive": 33.4,
+    "encode": 199.8,
+    "publish": 2.3
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttsky25b_tt_um_verilog_meetup_template_project_example_trace.vgch.zst",
+    "sha256": "11130186578455d3acafcf7bfe0b11cc498792991d997e7f9c83953494596d6f",
+    "bytes": 214941609,
+    "blocks": 122,
+    "clocks": 1501893612,
+    "uo_out_xxh3_128": "70268818647b770a813ee9a857ac361e",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 1939,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 640,
+        "suggested_offset": [
+          0,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 1939,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "11130186578455d3acafcf7bfe0b11cc498792991d997e7f9c83953494596d6f",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 38.42,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25000000,
     "first_sync_clock": 13,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1501893612,
     "sim_seconds": 60.076,
-    "wall_seconds": 663.1,
-    "clocks_per_wall_second": 2264975,
+    "wall_seconds": 715.1,
+    "clocks_per_wall_second": 2100377,
     "ffmpeg_status": 0,
     "audio_driven": true,
     "audio_transitions": 1787096,
@@ -70,7 +134,7 @@
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_10s.webm": {
       "bytes": 369397,
-      "sha256": "470cf377ad2b71e7487b267700c874d29fbdd4f5a2b13fbf4de40362d10c0d13"
+      "sha256": "1cbee5f15da8111c7f987a7f0559eead4ebe6c0e76af78df485a798a278063e7"
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_30s.mp4": {
       "bytes": 703549,
@@ -78,7 +142,7 @@
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_30s.webm": {
       "bytes": 1101676,
-      "sha256": "4c10405d207cc279ec10283550c1c0697c47290f89b7fb8b023c852f233abacf"
+      "sha256": "d50ffd24a1451edbd825b3d5522653d34da937a189f5a4893e529758f6fc6eeb"
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4": {
       "bytes": 1399092,
@@ -86,7 +150,7 @@
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm": {
       "bytes": 2193931,
-      "sha256": "6ae1b1a641b3b3c0908183637e0b488fae1774c47b486eff814a99f7d0b8c2b4"
+      "sha256": "cb8fb7033c936c1f92e3ea3909e0cf6728531d0248deda34dd64b262d4f45e60"
     },
     "ttsky25b_tt_um_verilog_meetup_template_project_example_contact.png": {
       "bytes": 10752,
@@ -101,14 +165,11 @@
       "sha256": "6f14de70e6301bf588eb9d5cbc5694599dd17c0b2e1d082cdb8984529564debb"
     }
   },
-  "build_log_tail": "eetup_template_project_example/repo/src/seven_segment_display.sv /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/repo/src/strobe_gen.sv /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/repo/src/tm1638_board.sv /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/repo/src/tm1638_registers.sv /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/repo/src/vga.sv\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.907 MB sources in 579 modules, into 0.188 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 18.095 s (elab=0.038, cvt=0.036, bld=17.978); cpu 0.118 s on 1 threads; allocated 29.129 MB\n[exit 0]\n",
-  "sim_log_tail": "30,10 -movflags +faststart /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:a libopus -b:a 128k -ar 48000 -af highpass=f=20 -shortest -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:19:13+00:00",
+  "build_log_tail": "isters.sv /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/repo/src/vga.sv\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.907 MB sources in 579 modules, into 0.188 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 19.116 s (elab=0.056, cvt=0.071, bld=18.936); cpu 0.180 s on 1 threads; allocated 29.258 MB\n[exit 0]\n",
+  "sim_log_tail": "t_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:a libopus -b:a 128k -ar 48000 -af highpass=f=20 -shortest -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky25b/tt_um_verilog_meetup_template_project_example/ttsky25b_tt_um_verilog_meetup_template_project_example_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch/ttsky25b_tt_um_verilog_meetup_template_project_example_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch (stem ttsky25b_tt_um_verilog_meetup_template_project_example, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch/ttsky25b_tt_um_verilog_meetup_template_project_example_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25000000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3003787224\nclocks: 1501893612\nblocks: 122\ntable_rebuilt: 0\nopen.project: ttsky25b/tt_um_verilog_meetup_template_project_example\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3571\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch/ttsky25b_tt_um_verilog_meetup_template_project_example_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch --name ttsky25b_tt_um_verilog_meetup_template_project_example --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch/ttsky25b_tt_um_verilog_meetup_template_project_example_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: 70268818647b770a813ee9a857ac361e\nderive done: error None, tb_v1_check match, pngs 1939 written, 1939 linked, cpu 38.42 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky25b/tt_um_verilog_meetup_template_project_example/scratch/ /backups/ttvga-staging/ttsky25b_tt_um_verilog_meetup_template_project_example.new/\n",
+  "finished": "2026-11-28T17:37:06+00:00",
   "verdict": "ok",
-  "reason": "1939 distinct frames of 3571 (640x480@60, 640x480, 59.5 fps, 0.12% of pixels change per frame, 5 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "1939 distinct frames of 3571 (640x480@60, 640x480, 59.5 fps, 0.12% of pixels change per frame, 5 colours)"
 }

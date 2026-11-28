@@ -2,16 +2,20 @@
   "id": "ttsky25a/tt_um_SummerTT_HDL",
   "shuttle": "ttsky25a",
   "macro": "tt_um_SummerTT_HDL",
-  "started": "2026-09-17T00:47:14+00:00",
+  "started": "2026-11-28T16:54:57+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.2,
-    "build": 13.5,
-    "simulate": 561.4,
-    "encode": 62.0
+    "fetch": 1.5,
+    "build": 21.1,
+    "simulate": 560.2,
+    "derive": 3.1,
+    "encode": 191.7,
+    "publish": 0.1
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst",
+    "sha256": "5b9382a1e845b0241bde483ad461565a68280e7289ea7f03932edb78313d3506",
+    "bytes": 178081,
+    "blocks": 91,
+    "clocks": 1512393612,
+    "uo_out_xxh3_128": "f86537ca2640d9044ae265390a2ded68",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 87,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 62400,
+        "suggested_offset": [
+          0,
+          0
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 87,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "5b9382a1e845b0241bde483ad461565a68280e7289ea7f03932edb78313d3506",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 3.373,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25175000,
     "first_sync_clock": 392012,
+    "capture_after_clock": 1703936,
     "hsync_active_low": false,
     "vsync_active_low": false,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1512393612,
     "sim_seconds": 60.075,
-    "wall_seconds": 561.3,
-    "clocks_per_wall_second": 2694354,
+    "wall_seconds": 560.2,
+    "clocks_per_wall_second": 2699773,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -70,7 +134,7 @@
     },
     "ttsky25a_tt_um_SummerTT_HDL_10s.webm": {
       "bytes": 415570,
-      "sha256": "d4dd7e341dff1b17d61600fbcf60987583a63aa44ae1eb04c32b740b703c142d"
+      "sha256": "c5b2ae01fec899156cd9841a3f9a8703d41d6798c48b0343d863771ebeaa6478"
     },
     "ttsky25a_tt_um_SummerTT_HDL_30s.mp4": {
       "bytes": 730815,
@@ -78,7 +142,7 @@
     },
     "ttsky25a_tt_um_SummerTT_HDL_30s.webm": {
       "bytes": 481828,
-      "sha256": "6e71fa70c25899e0b086fc27a314217c0a74a8df9cd5e40323a895a67ca152d5"
+      "sha256": "85904f013e5c9c51219cc3f48bfc88b1915872342445f512cfc3e9a7af9ddfdd"
     },
     "ttsky25a_tt_um_SummerTT_HDL_60s.mp4": {
       "bytes": 846271,
@@ -86,7 +150,7 @@
     },
     "ttsky25a_tt_um_SummerTT_HDL_60s.webm": {
       "bytes": 581256,
-      "sha256": "51f4e07f1c9b3aa83abca700c48fe5885f4e4434b38fe6a888a412a1fa0baed8"
+      "sha256": "416dd664c440ff3b7856772494cc25e2f0ba4a79efa2386ef68c800ea44ed3ac"
     },
     "ttsky25a_tt_um_SummerTT_HDL_contact.png": {
       "bytes": 59584,
@@ -101,14 +165,11 @@
       "sha256": "d11cec273cd410f7f7ad9d04f4e612c06394876c3ebae0238fd884df0d5aaf45"
     }
   },
-  "build_log_tail": "t -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -fcoroutines -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -fcoroutines -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -fcoroutines -c -o verilated_timing.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_timing.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -fcoroutines -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop_std__03a__03asemaphore__Vclpkg__0.cpp Vtop_std__03a__03aprocess__Vclpkg__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_std__Slow.cpp Vtop_std__03a__03asemaphore__Vclpkg__Slow.cpp Vtop_std__03a__03aprocess__Vclpkg__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -fcoroutines -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_timing.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.174 MB sources in 574 modules, into 0.073 MB in 11 C++ files needing 0.000 MB\n- Verilator: Walltime 13.362 s (elab=0.021, cvt=0.012, bld=13.300); cpu 0.061 s on 1 threads; allocated 27.348 MB\n[exit 0]\n",
-  "sim_log_tail": "\n$ /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/build/Vtop --clock-hz 25175000 --seconds 60.0 --calib-seconds 1.0 --out /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-high, vsync active-high, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (87 distinct, 0 uniform, 3 colours, 0.095% of pixels change per frame, 31.5% ever), 1512393612 clocks in 561.3s wall (2.69 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T00:57:53+00:00",
+  "build_log_tail": "home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -fcoroutines -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -fcoroutines -c -o verilated_timing.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_timing.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -fcoroutines -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop_std__03a__03asemaphore__Vclpkg__0.cpp Vtop_std__03a__03aprocess__Vclpkg__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_std__Slow.cpp Vtop_std__03a__03asemaphore__Vclpkg__Slow.cpp Vtop_std__03a__03aprocess__Vclpkg__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -fcoroutines -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_timing.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.174 MB sources in 574 modules, into 0.073 MB in 11 C++ files needing 0.000 MB\n- Verilator: Walltime 20.949 s (elab=0.042, cvt=0.017, bld=20.850); cpu 0.090 s on 1 threads; allocated 27.504 MB\n[exit 0]\n",
+  "sim_log_tail": "tvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg --trace /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst --meta project=ttsky25a/tt_um_SummerTT_HDL --meta override=none --meta simulator=Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod) --meta harness=59f0c3ec757cf23f\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-high, vsync active-high, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (87 distinct, 0 uniform, 3 colours, 0.095% of pixels change per frame, 31.5% ever), 1512393612 clocks in 560.2s wall (2.70 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky25a/tt_um_SummerTT_HDL/ttsky25a_tt_um_SummerTT_HDL_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch (stem ttsky25a_tt_um_SummerTT_HDL, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25175000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3024787224\nclocks: 1512393612\nblocks: 91\ntable_rebuilt: 0\nopen.project: ttsky25a/tt_um_SummerTT_HDL\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3596\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch --name ttsky25a_tt_um_SummerTT_HDL --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ttsky25a_tt_um_SummerTT_HDL_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: f86537ca2640d9044ae265390a2ded68\nderive done: error None, tb_v1_check match, pngs 87 written, 87 linked, cpu 3.37 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky25a/tt_um_SummerTT_HDL/scratch/ /backups/ttvga-staging/ttsky25a_tt_um_SummerTT_HDL.new/\n",
+  "finished": "2026-11-28T17:07:55+00:00",
   "verdict": "ok",
-  "reason": "87 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 0.10% of pixels change per frame, 3 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "87 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 0.10% of pixels change per frame, 3 colours)"
 }

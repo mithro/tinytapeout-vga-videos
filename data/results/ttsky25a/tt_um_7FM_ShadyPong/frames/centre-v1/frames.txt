@@ -1,0 +1,27 @@
+id: ttsky25a/tt_um_7FM_ShadyPong
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: ttsky25a_tt_um_7FM_ShadyPong_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 295bdff3b8ff70b2fa40416690370659
+window_offset: 0 0
+porches: 48 33
+outside: 640
+suggested_offset: 0 -1
+colour_changes: 2118044
+colour_changes_off_grid: 0
+distinct:
+295bdff3b8ff70b2fa40416690370659
+runs:
+0 3596 0 2072667 0
