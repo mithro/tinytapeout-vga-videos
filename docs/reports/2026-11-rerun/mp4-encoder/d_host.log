@@ -1,0 +1,30 @@
+ls: cannot access '<HOME>/<USER>/work/tt07/tt_um_rejunity_vga/out': No such file or directory
+ls: cannot access '<HOME>/<USER>/work/tt07/tt_um_rejunity_vga/scratch': No such file or directory
+<HOME>/<USER>/work/tt07/tt_um_rejunity_vga/:
+total 68
+drwxrwx--- 4 <USER> <USER>  4096 Nov 28 22:51 .
+drwxrwx--- 9 <USER> <USER>  4096 Sep 15 13:43 ..
+-rw-r--r-- 1 <USER> <USER>  4920 Nov 28 22:27 build.log
+-rw-r--r-- 1 <USER> <USER>  1505 Nov 28 22:34 derive.log
+drwxrwxr-x 4 <USER> <USER>  4096 Nov 28 22:51 frames
+-rw-rw---- 1 <USER> <USER>     0 Nov 28 22:27 .lock
+-rw-r--r-- 1 <USER> <USER>   149 Nov 28 22:51 publish.log
+drwxr-xr-x 7 <USER> <USER>  4096 Nov 28 22:27 repo
+-rw-rw-r-- 1 <USER> <USER> 10936 Sep 16 19:16 rerender.log
+-rw-r--r-- 1 <USER> <USER> 14434 Nov 28 22:51 result.json
+-rw-r--r-- 1 <USER> <USER>  3980 Nov 28 22:51 sim.log
+-rw-r--r-- 1 <USER> <USER>   946 Nov 28 22:51 timing.json
+pilot
+pilot-attempt1
+pilot-attempt2
+pilot.log
+testpatterns
+tt05
+tt05of
+tt06
+tt07
+tt08
+Filesystem                             Size  Used Avail Use% Mounted on
+/dev/mapper/<ROOT-DEVICE>  3.6T  2.8T  617G  82% /
+ 07:51:12 up 39 days, 13:43,  1 user,  load average: 25.93, 28.22, 28.87
+88

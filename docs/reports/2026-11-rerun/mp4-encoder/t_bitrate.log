@@ -1,0 +1,12 @@
+projects with a 60s mp4 in both: 408; 60s mp4 sha changed: 74
+60s webm byte size identical (old vs new): 408 of 408
+old mean bitrate     0-2     Mb/s:  283 projects,    9 changed
+old mean bitrate     2-5     Mb/s:   57 projects,    5 changed
+old mean bitrate     5-8     Mb/s:    9 projects,    4 changed
+old mean bitrate     8-10    Mb/s:    4 projects,    1 changed
+old mean bitrate    10-11    Mb/s:    1 projects,    1 changed
+old mean bitrate    11-11.5  Mb/s:   13 projects,   13 changed
+old mean bitrate  11.5-12.5  Mb/s:   41 projects,   41 changed
+old mean bitrate  12.5-99    Mb/s:    0 projects,    0 changed
+lowest-bitrate changed: [('ttsky26c/tt_um_1DC_vga_dyoa', 0.2554574666666667, True, 1915931, 1914683, True), ('ttihp25a/tt_um_nvious_graphics', 0.7238957333333332, True, 5429218, 5430244, True), ('ttcad25a/tt_um_nvious_graphics', 0.7239336, True, 5429502, 5437366, True), ('tt08/tt_um_nvious_graphics', 0.7242393333333333, True, 5431795, 5426009, True), ('ttsky25a/tt_um_nvious_graphics', 0.8348064000000001, True, 6261048, 6263478, True)]
+highest-bitrate unchanged: [('tt08/tt_um_bytex64_munch', 8.8350932, False, 66263199, 66263199, True), ('ttcad25a/tt_um_bytex64_munch', 8.8350932, False, 66263199, 66263199, True), ('ttihp25a/tt_um_bytex64_munch', 8.8350932, False, 66263199, 66263199, True), ('ttsky26a/tt_um_liamolucko_vga', 7.848761866666666, False, 58865714, 58865714, True), ('tt07/tt_um_vga_perlin', 7.583176533333333, False, 56873824, 56873824, True)]
