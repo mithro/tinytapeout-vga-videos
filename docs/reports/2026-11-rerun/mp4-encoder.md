@@ -66,7 +66,7 @@ The PNG and GIF changes follow the mp4: the poster, contact sheet and GIF are re
 
 ## Recommendation
 
-- Publish the re-run's videos as they are. Shown: the same input and settings, identical frames and clocks across all 408 projects, and old against new at about 36 dB on rejunity. Nothing compares either encode with its source.
+- Publish the re-run's videos as they are. Shown: the same input and settings, identical status, frames, clocks and `ffmpeg_status` across all 408 projects ([`same_run_check.py`](mp4-encoder/same_run_check.py), [output](mp4-encoder/same_run_check.out)), and old against new at about 36 dB on rejunity and 38.8 dB on `ttgf0p2/tt_um_kbeckmann_flame` ([`s_sample.log`](mp4-encoder/s_sample.log), line 57). Nothing compares either encode with its source.
 - Publishing replaces all 1224 webm files although their content has not changed, so a consumer that caches by sha256 fetches them again.
 - In a separate change:
   - Add `-threads 1` to libx264 in [`ttvga/harness/encode.py`](../../../ttvga/harness/encode.py). In the test that took about 4 min per

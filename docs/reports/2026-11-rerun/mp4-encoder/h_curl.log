@@ -1,7 +1,7 @@
 rc=0
 total 26680
--rw-r--r-- 1 <user> <user> 13658427 Nov 29 07:52 new_10s.webm
--rw-rw-r-- 1 <user> <user> 13658427 Nov 29 07:52 old_10s.webm
+-rw-r--r-- 1 <USER> <USER> 13658427 Nov 29 07:52 new_10s.webm
+-rw-rw-r-- 1 <USER> <USER> 13658427 Nov 29 07:52 old_10s.webm
 e8b57ea6ff3cd1d3f04f5f64fad58c296413f1d0a89c62338a8735e655a21040  dl/new_10s.webm
 8715994ec8916d133da7ff0240519f926b8f9b6d62f8ae75971fce8faeafb032  dl/old_10s.webm
 3a7582e9a0b9836b0ac1bd42a90de963ead8bf85be765af8fa2c3703225c86ee  old.mp4
