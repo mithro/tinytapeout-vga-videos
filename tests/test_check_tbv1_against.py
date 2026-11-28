@@ -135,11 +135,11 @@ def test_missing_keys_and_result_json(chk, repo, capsys):
     rc, out = run(chk, repo, capsys)
     assert rc == 1
     assert "check or state wrong (2)" in out
-    assert "tb_v1_check=<absent>" in out and "result.json missing" in out
+    assert "tb_v1_check='<absent>'" in out and "result.json missing" in out
 
 
 def test_header_only_difference_exits_0_but_is_listed(chk, repo, capsys):
-    put(repo, "tt05/a", clocks_per_pixel=2.0, status="warn", sampler_status="warn")
+    put(repo, "tt05/a", clocks_per_pixel=2.0, status="timeout", sampler_status="no-sync")
     rc, out = run(chk, repo, capsys)
     assert rc == 0
     assert "header differences" in out
