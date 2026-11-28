@@ -1,0 +1,39 @@
+id: ttihp0p4/tt_um_snake_game
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 10
+store: ttihp0p4_tt_um_snake_game_tb-v1_frames.rgb6.zst
+store_length: 3072000
+store_xxh3_128: 7cb7591048664a49d9f4a69ff714ef77
+distinct:
+00eaa71719656e359d4d4b122ebf3aea
+15ffdd3737a5ed5684a62821a2762c4f
+422b9512ea9d39abb57f1bb2f564bc46
+b6a1e14e4fff83954a03e6f2b8383ace
+de90b73d3f7cbd6158e8f564b3f3096a
+20bac6a4348cefe6e0e1c5f0dc4196ca
+83c181a847f1fd761ad16cfba4aaaec1
+75cf4f56717d2479a1aef2819c573e07
+11a19739c4e0d0fc3ad7bb2ef0d8086d
+711c36f598ad54cae5574d36a7ff7e8f
+runs:
+0 189 0 2073611 0
+189 15 1 81453611 0
+204 15 2 87753611 0
+219 15 3 94053611 0
+234 15 4 100353611 0
+249 15 5 106653611 0
+264 15 6 112953611 0
+279 15 7 119253611 0
+294 15 8 125553611 0
+309 3287 9 131853611 0

@@ -1,0 +1,27 @@
+id: ttihp26a/tt_um_vga_leonllrmc
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: ttihp26a_tt_um_vga_leonllrmc_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 8d23733b4bb82b667f63628621bfc8fb
+window_offset: 0 0
+porches: 48 33
+outside: 839
+suggested_offset: -1 -1
+colour_changes: 138877520
+colour_changes_off_grid: 0
+distinct:
+8d23733b4bb82b667f63628621bfc8fb
+runs:
+0 3596 0 2072666 0

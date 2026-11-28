@@ -1,0 +1,25 @@
+id: ttsky26a/tt_um_rebelmike_asic_odyssey
+status: no-sync
+sampler: centre-v1
+sampler_status: no-sync
+pixel_format: rgb6
+width: 0
+height: 0
+mode: unknown
+clock_hz: 36000000
+clocks_per_pixel: 1
+capture_after_clock: 36000000
+frame_clocks: 0
+frames: 0
+distinct_frames: 0
+store: ttsky26a_tt_um_rebelmike_asic_odyssey_centre-v1_frames.rgb6.zst
+store_length: 0
+store_xxh3_128: 99aa06d3014798d86001c324468d497f
+window_offset: 0 0
+porches: 0 0
+outside: 0
+suggested_offset: 0 0
+colour_changes: 0
+colour_changes_off_grid: 0
+distinct:
+runs:

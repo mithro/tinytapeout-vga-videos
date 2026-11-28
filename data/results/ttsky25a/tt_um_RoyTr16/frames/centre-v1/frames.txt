@@ -1,0 +1,27 @@
+id: ttsky25a/tt_um_RoyTr16
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 1
+store: ttsky25a_tt_um_RoyTr16_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: bfec3ef1fc0816f002509859c48fd7fc
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: 1 -1
+colour_changes: 17001531
+colour_changes_off_grid: 0
+distinct:
+bfec3ef1fc0816f002509859c48fd7fc
+runs:
+0 3571 0 2072667 0

@@ -1,0 +1,27 @@
+id: ttsky26b/tt_um_rule30_vga
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 1
+store: ttsky26b_tt_um_rule30_vga_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 5d1707ede27bd3c3647c1c603db2f2aa
+window_offset: 0 0
+porches: 48 33
+outside: 799
+suggested_offset: -1 -1
+colour_changes: 53025779
+colour_changes_off_grid: 0
+distinct:
+5d1707ede27bd3c3647c1c603db2f2aa
+runs:
+0 3571 0 2072666 0

@@ -1,0 +1,21 @@
+id: ttsky26b/tt_um_Halcy0nnnn_1
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: ttsky26b_tt_um_Halcy0nnnn_1_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: cf142e1993d26b12e2d32ff891fb6616
+distinct:
+cf142e1993d26b12e2d32ff891fb6616
+runs:
+0 3596 0 2073610 0

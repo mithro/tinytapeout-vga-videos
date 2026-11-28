@@ -1,0 +1,21 @@
+id: ttsky26c/tt_um_moein_maleki_arm16
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 1
+store: ttsky26c_tt_um_moein_maleki_arm16_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: f1d858b16fdc2c73c1178dc665cf0ea5
+distinct:
+f1d858b16fdc2c73c1178dc665cf0ea5
+runs:
+0 3571 0 2073613 0

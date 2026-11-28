@@ -1,0 +1,24 @@
+id: ttsky26b/tt_um_27jorge05_crc_fifo
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 2
+store: ttsky26b_tt_um_27jorge05_crc_fifo_tb-v1_frames.rgb6.zst
+store_length: 614400
+store_xxh3_128: 1ab4003875c6d4befdf29c8334acbe3e
+distinct:
+554a9e737f81353d1cc3c5d8c1480978
+48e7691f42b3d93cc5df240f239fee0e
+runs:
+0 174 0 2073609 0
+174 3 1 75153609 0
+177 3394 0 76413609 0

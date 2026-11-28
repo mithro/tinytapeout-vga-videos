@@ -2,16 +2,20 @@
   "id": "ttsky26b/tt_um_calebulboaca_calebcheckers",
   "shuttle": "ttsky26b",
   "macro": "tt_um_calebulboaca_calebcheckers",
-  "started": "2026-09-17T02:11:22+00:00",
+  "started": "2026-11-28T19:27:24+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.6,
-    "build": 11.6,
-    "simulate": 602.3,
-    "encode": 447.8
+    "fetch": 1.2,
+    "build": 19.4,
+    "simulate": 551.5,
+    "derive": 51.0,
+    "encode": 1069.6,
+    "publish": 2.0
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttsky26b_tt_um_calebulboaca_calebcheckers_trace.vgch.zst",
+    "sha256": "cc72555561601d737270c0af4aa02edf0f45869530cf9e5ff03ef5890f6bc513",
+    "bytes": 201241065,
+    "blocks": 314,
+    "clocks": 1512393611,
+    "uo_out_xxh3_128": "3ceb838d5ec0ff64fb0726f68211bca8",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1024,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 1119,
+        "suggested_offset": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1024,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "cc72555561601d737270c0af4aa02edf0f45869530cf9e5ff03ef5890f6bc513",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 54.646,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25175000,
     "first_sync_clock": 11,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1512393611,
     "sim_seconds": 60.075,
-    "wall_seconds": 602.2,
-    "clocks_per_wall_second": 2511300,
+    "wall_seconds": 551.4,
+    "clocks_per_wall_second": 2742714,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -65,50 +129,47 @@
   },
   "videos": {
     "ttsky26b_tt_um_calebulboaca_calebcheckers_10s.mp4": {
-      "bytes": 16038261,
-      "sha256": "0ec3ba08408b780868b0b4dd940d9073ed47c1bef0a43cae5a93bf90c9acc41c"
+      "bytes": 16022822,
+      "sha256": "592059e81535e58038c18fa91c80d59755e780239ffc123fa0d91c85ffa23d1b"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_10s.webm": {
       "bytes": 14416026,
-      "sha256": "8887715a5b701a75e6fc542e3bbba0f18508916242edcecddcca8f8ba66792f5"
+      "sha256": "734854c96d95e6b2a787834d5e5e717fa1c8fc92c1c0c6d014d87fff9e035ab2"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_30s.mp4": {
-      "bytes": 46047450,
-      "sha256": "df085fa902056f544f42227afa30a7d3e4bc28c6dc7e8eb86c5f11068b4a6d1c"
+      "bytes": 46075819,
+      "sha256": "423acb10415ae52b14e54fb7ff48966774070d530b16f9cfd4e429280346fdef"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_30s.webm": {
       "bytes": 42968180,
-      "sha256": "06e8445817e7bcb9f5d2fd1aa0731f495af9f02a7e37780f1e07ae05157f74c7"
+      "sha256": "fc3e99e855da33361b1b23b2a87278cad8950bf2469c74ec97ce8d7143f84d91"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4": {
-      "bytes": 90982007,
-      "sha256": "fc7fd58c1b2349b4f3116cf7c6cf22d693b8861657eb00d8b7fd4dd5ce45bdd1"
+      "bytes": 91020818,
+      "sha256": "911df9e1eb567c080d33a1db59e46a94951708cc757bd65623083a20d8b5fc7f"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm": {
       "bytes": 86452304,
-      "sha256": "c498d4bc72c2808dd87bdf9a179d507c4f5d596bc8315daf3bbb6e1c866a8db2"
+      "sha256": "7d6b4c24b94cab216527bea312377303081be9816b83d73aea341568649fa269"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_contact.png": {
-      "bytes": 1926496,
-      "sha256": "9319c8fbd82c3e2a4cfaa9ee6b95412d942cad24c3f6510057b03a3b4490496c"
+      "bytes": 1924416,
+      "sha256": "8977c3cce30fef6cc2a8e2174db3cca4ca67e45e88a08a486405ca4d905627e1"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_poster.png": {
-      "bytes": 643465,
-      "sha256": "b8f3727edb3b5061da833d8ff5001ec44055113135280e6a719906973e1c4a2a"
+      "bytes": 643933,
+      "sha256": "b00ada96315897d21ea3be3c7e0da8dc69f4b811f79d04d415c045552fc6fb59"
     },
     "ttsky26b_tt_um_calebulboaca_calebcheckers_preview.gif": {
-      "bytes": 3551581,
-      "sha256": "2e16bff75b283e2d9cb53aefcd39ec4da3a0f9c6c53d2b1d3fb3811e3a56b59c"
+      "bytes": 3544719,
+      "sha256": "3b3d1a2c96702e1da39de7956968ac341bd8e79b9f2025c8e59790e962e600cf"
     }
   },
-  "build_log_tail": "N -Wno-UNOPTFLAT -CFLAGS -std=c++17 -MAKEFLAGS OPT_FAST=-O2 -I/home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/repo/src -y /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/repo/src --relative-includes -v /home/ttvga/ttvga/harness/cells/sky130_polyfill.v /home/ttvga/ttvga/harness/tb.cpp /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/repo/src/project.v /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/repo/src/hvsync_generator.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.146 MB sources in 570 modules, into 0.065 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 11.465 s (elab=0.018, cvt=0.010, bld=11.410); cpu 0.055 s on 1 threads; allocated 26.871 MB\n[exit 0]\n",
-  "sim_log_tail": "fmpeg\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1024 distinct, 0 uniform, 5 colours, 11.145% of pixels change per frame, 99.6% ever), 1512393611 clocks in 602.2s wall (2.51 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T02:29:07+00:00",
+  "build_log_tail": "aca_calebcheckers/repo/src/project.v /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/repo/src/hvsync_generator.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.146 MB sources in 570 modules, into 0.065 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 19.230 s (elab=0.047, cvt=0.015, bld=19.120); cpu 0.106 s on 1 threads; allocated 27.117 MB\n[exit 0]\n",
+  "sim_log_tail": "0@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1024 distinct, 0 uniform, 5 colours, 11.145% of pixels change per frame, 99.6% ever), 1512393611 clocks in 551.4s wall (2.74 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26b/tt_um_calebulboaca_calebcheckers/ttsky26b_tt_um_calebulboaca_calebcheckers_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch/ttsky26b_tt_um_calebulboaca_calebcheckers_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch (stem ttsky26b_tt_um_calebulboaca_calebcheckers, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch/ttsky26b_tt_um_calebulboaca_calebcheckers_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25175000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3024787222\nclocks: 1512393611\nblocks: 314\ntable_rebuilt: 0\nopen.project: ttsky26b/tt_um_calebulboaca_calebcheckers\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3596\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch/ttsky26b_tt_um_calebulboaca_calebcheckers_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch --name ttsky26b_tt_um_calebulboaca_calebcheckers --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch/ttsky26b_tt_um_calebulboaca_calebcheckers_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: 3ceb838d5ec0ff64fb0726f68211bca8\nderive done: error None, tb_v1_check match, pngs 1024 written, 1024 linked, cpu 54.65 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky26b/tt_um_calebulboaca_calebcheckers/scratch/ /backups/ttvga-staging/ttsky26b_tt_um_calebulboaca_calebcheckers.new/\n",
+  "finished": "2026-11-28T19:55:40+00:00",
   "verdict": "ok",
-  "reason": "1024 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 11.15% of pixels change per frame, 5 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "1024 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 11.15% of pixels change per frame, 5 colours)"
 }

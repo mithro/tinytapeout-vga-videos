@@ -1,0 +1,32 @@
+id: ttsky25b/tt_um_htfab_asicle2
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 2
+store: ttsky25b_tt_um_htfab_asicle2_centre-v1_frames.rgb6.zst
+store_length: 614400
+store_xxh3_128: 18995620ba54171506cadb3169a00597
+window_offset: 0 0
+porches: 48 33
+outside: 0
+suggested_offset: 0 0
+colour_changes: 28911840
+colour_changes_off_grid: 0
+distinct:
+0029643de4b103cae86f304fafe06042
+8f5b667cda413b67fc33091de7d0d675
+runs:
+0 596 0 2072666 0
+596 419 1 252392666 0
+1015 630 0 428372666 0
+1645 838 1 692972666 0
+2483 1113 0 1044932666 0

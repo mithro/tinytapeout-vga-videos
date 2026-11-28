@@ -1,0 +1,27 @@
+id: ttcad25a/tt_um_dendraws_donut
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 50350000
+clocks_per_pixel: 2
+capture_after_clock: 3342336
+frame_clocks: 840000
+frames: 3596
+distinct_frames: 1
+store: ttcad25a_tt_um_dendraws_donut_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: ac14a1aca954ce88eca282d06185f118
+window_offset: 0 0
+porches: 48 33
+outside: 1280
+suggested_offset: 0 -1
+colour_changes: 191134592
+colour_changes_off_grid: 94269140
+distinct:
+ac14a1aca954ce88eca282d06185f118
+runs:
+0 3596 0 4145321 0

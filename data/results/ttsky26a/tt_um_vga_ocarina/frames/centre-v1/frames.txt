@@ -1,0 +1,50 @@
+id: ttsky26a/tt_um_vga_ocarina
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 10
+store: ttsky26a_tt_um_vga_ocarina_centre-v1_frames.rgb6.zst
+store_length: 3072000
+store_xxh3_128: a72d9757a83ba9ae4c610a992dcf3ab2
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: -1 -1
+colour_changes: 7201690
+colour_changes_off_grid: 0
+distinct:
+fc480a7c4353d39f5784a4267fd7e172
+3a40a3925efa3c13aebdad9781154737
+179697c92c82bb616ceb76dd7e765095
+818ca5bec5ff78f330c84e38f8890f81
+1d2f063f4083bea47214d8b0dfcbfab2
+99e9805f0a22990853ab298719b2bdca
+c959b34172a72f0124cff8b85cec9715
+ddd265c608f5fb6fa1c8f109f5d53f5d
+f9536206879a8f4cec6422754c025894
+7f50ee8e0a80d5d6d1fb0956a3f7d269
+runs:
+0 175 0 2072667 0
+175 210 1 75572667 0
+385 24 2 163772667 0
+409 395 3 173852667 0
+804 25 4 339752667 0
+829 395 3 350252667 0
+1224 25 5 516152667 0
+1249 185 3 526652667 0
+1434 24 6 604352667 0
+1458 396 7 614432667 0
+1854 24 8 780752667 0
+1878 186 7 790832667 0
+2064 629 1 868952667 0
+2693 24 9 1133132667 0
+2717 879 1 1143212667 0

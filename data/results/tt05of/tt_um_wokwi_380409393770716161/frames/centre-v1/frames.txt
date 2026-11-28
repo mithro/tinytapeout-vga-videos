@@ -1,0 +1,27 @@
+id: tt05of/tt_um_wokwi_380409393770716161
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 416800
+frames: 3624
+distinct_frames: 1
+store: tt05of_tt_um_wokwi_380409393770716161_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: e6f9f956fd5394d769acf26bdd818bd3
+window_offset: 0 0
+porches: 48 30
+outside: 1758
+suggested_offset: 1 -2
+colour_changes: 2087424
+colour_changes_off_grid: 0
+distinct:
+e6f9f956fd5394d769acf26bdd818bd3
+runs:
+0 3624 0 2059866 0

@@ -1,0 +1,33 @@
+id: ttsky26a/tt_um_AmitChen1415
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 7
+store: ttsky26a_tt_um_AmitChen1415_tb-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 1e1fb66ba1baf3131bfe53e02f051d63
+distinct:
+1f07b1936cc4b53933196a7ab676ca80
+2fc49ba9124ad3d1fec38edbc9d1448b
+718ba800988464ce18dd8ab346a7155f
+44a8c394e5d03f87c60de96cec62284c
+4b38a1a7de629d7a1c609bd99b835d9d
+ea5bf88f04548e091f287dfc7e548b1e
+0fb77417cac65651298d0a884b56e99f
+runs:
+0 798 0 2073609 0
+798 1 1 337233609 0
+799 208 2 337653609 0
+1007 208 3 425013609 0
+1215 1 4 512373609 0
+1216 416 5 512793609 0
+1632 1939 6 687513609 0
