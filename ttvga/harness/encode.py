@@ -107,15 +107,19 @@ FFMPEG_CPUS = 2
 QUIET = ["-hide_banner", "-loglevel", "error", "-y", "-cpucount", str(FFMPEG_CPUS)]
 
 # The same input must give the same bytes, so a re-encode can be compared by sha256.
-# Two things stood in the way (Task 23, tmp/t23-mp4cmp/report.md):
+# Two things stood in the way (Task 23, docs/reports/2026-11-rerun/mp4-encoder.md):
 #  - libx264 with VBV (MAX_BITRATE/BUFSIZE) and more than one thread sets each frame's bit
 #    budget partly from estimates for frames other threads are still encoding, so the stream
 #    depends on thread timing and differs on every run. One thread gives the same bytes every
-#    time. The cost is encode time (about 4 minutes for a 60 s clip), paid once per project.
-#  - the muxers write values that differ per run: Matroska picks a random TrackUID and
-#    SegmentUID, and both muxers write the libavformat version and (via the encoders) the
-#    x264 settings string. `bitexact` turns all of that off. It goes in front of the output
-#    file, because that is where it applies to the muxer and the encoders.
+#    time. Under the job scope's CPUQuota=200% it costs next to nothing: a 60 s noisy clip took
+#    314 s on one thread against 353 s on the 30 x264 starts there; pinned to two cores the
+#    extra is 17 to 143 s per project (docs/video-format.md has the table).
+#  - the muxers write values that differ per run: Matroska picks random TrackUIDs (and the
+#    tag TrackUIDs that refer to them) and both muxers write the libavformat version.
+#    `bitexact` turns those off, and also makes the AAC encoder use the C float code instead
+#    of SIMD, so its output no longer depends on the CPU. It goes in front of the output
+#    file, because that is where it applies to the muxer and the encoders. The x264 version
+#    and options SEI stays; it is the same on every run of one toolchain.
 X264_THREADS = ["-threads", "1"]
 BITEXACT = ["-fflags", "+bitexact", "-flags", "+bitexact"]
 
