@@ -2,16 +2,20 @@
   "id": "ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments",
   "shuttle": "ttsky26a",
   "macro": "tt_um_AlephNaNsea_space_time_waves_and_filaments",
-  "started": "2026-09-17T01:33:18+00:00",
+  "started": "2026-11-28T18:13:08+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.3,
-    "build": 17.2,
-    "simulate": 598.4,
-    "encode": 597.3
+    "fetch": 1.2,
+    "build": 15.0,
+    "simulate": 474.1,
+    "derive": 10.8,
+    "encode": 1263.3,
+    "publish": 0.9
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_trace.vgch.zst",
+    "sha256": "a3b6152b759016b5cdd868dd236fadc922620aa5fddcfdd17f054ac76906f95e",
+    "bytes": 125163629,
+    "blocks": 91,
+    "clocks": 1512393610,
+    "uo_out_xxh3_128": "d1cd09273f10b3566cbf25b963775218",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 32,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 640,
+        "suggested_offset": [
+          0,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 32,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "a3b6152b759016b5cdd868dd236fadc922620aa5fddcfdd17f054ac76906f95e",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 10.96,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25175000,
     "first_sync_clock": 11,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1512393610,
     "sim_seconds": 60.075,
-    "wall_seconds": 598.4,
-    "clocks_per_wall_second": 2527317,
+    "wall_seconds": 474.1,
+    "clocks_per_wall_second": 3190317,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -65,50 +129,47 @@
   },
   "videos": {
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.mp4": {
-      "bytes": 16195308,
-      "sha256": "6790778836db7276cf67bb1abef8818b7dd919e79953371a7b8252f8b95e92ce"
+      "bytes": 16199748,
+      "sha256": "24d5bd2475de76d4fe8aa242a3a1c9dc316ab5dd42a146245e7f372704e09956"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.webm": {
       "bytes": 13909789,
-      "sha256": "f3528ef7425413ad3698f012f2c65737cfd22a74a349f8eff9a6f1c72a6a8c9d"
+      "sha256": "6078b9a5d24e26ccde9a466a643ebe075bd5a5a75db09dea1b68513eeafdda76"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.mp4": {
-      "bytes": 46230441,
-      "sha256": "217945e769c0abc795f2228347d52660f5f899a6b3cb10202fdcf890db43cd12"
+      "bytes": 46228297,
+      "sha256": "65b576dd72f737bd1afc845e89f7b24b7d48cedf25b8f2fcc2f110a5354ce91b"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.webm": {
       "bytes": 41813953,
-      "sha256": "3c954cda63f78f10366195293fc082563d1598d794698b3d9673ed98bf9e5d0e"
+      "sha256": "905cb01417d544ff8abfa627a94d71b6cea746cbea48d81db8c43f5c38eed035"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4": {
-      "bytes": 91167569,
-      "sha256": "dd4ea41e12a167821aa59eb1ce78a094460b2a283fa74bc6f942843ab2e413cf"
+      "bytes": 91160958,
+      "sha256": "8dce7514aa03658419ee102cd0e76ef27df9c090fce01c6a5ec0f7de99ddeb9f"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm": {
       "bytes": 82063280,
-      "sha256": "45d495b698d3c044b86b4f77df1a4d328073f35ec775d9c4d22aaf3028d0852f"
+      "sha256": "9efb810a51991c66216121ea93f957022d177ca09b1df93d6e90aaaf5f26a560"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_contact.png": {
-      "bytes": 1619491,
-      "sha256": "3e85cf1f8890607ee1e241b50d56925f55321e81d4b676a46e17d5f2b5af1036"
+      "bytes": 1622336,
+      "sha256": "ed0c3cb0632ad3ee8bef98d88052b7654d8acf9ad72125932ebd4c7e2c6f7bbd"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_poster.png": {
-      "bytes": 345361,
-      "sha256": "e8f28a64a1212f350d2b64dca27290d97dbbe486574450735fc9a6e15adb38a1"
+      "bytes": 345243,
+      "sha256": "54a5794940c235fb6d5ac246b3afcc5b0a117a9a6d0ab4c4cc8fb644bdbb2e5d"
     },
     "ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_preview.gif": {
-      "bytes": 3359922,
-      "sha256": "88fb6b9887e0fbe454fe97f4d5d3d227363bc92836d58af89feac53cfba7e831"
+      "bytes": 3359688,
+      "sha256": "331d740f63a9ac0c8f350f3878047cb5a202fbe40ddcaba3084d0b6b4796da3f"
     }
   },
-  "build_log_tail": "/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/repo/src -y /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/repo/src --relative-includes -v /home/ttvga/ttvga/harness/cells/sky130_polyfill.v /home/ttvga/ttvga/harness/tb.cpp /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/repo/src/project.v /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/repo/src/hvsync_generator.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.167 MB sources in 570 modules, into 0.105 MB in 5 C++ files needing 0.000 MB\n- Verilator: Walltime 17.069 s (elab=0.039, cvt=0.028, bld=16.953); cpu 0.116 s on 1 threads; allocated 27.348 MB\n[exit 0]\n",
-  "sim_log_tail": " medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:53:34+00:00",
+  "build_log_tail": "epo/src/project.v /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/repo/src/hvsync_generator.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.167 MB sources in 570 modules, into 0.105 MB in 5 C++ files needing 0.000 MB\n- Verilator: Walltime 14.856 s (elab=0.041, cvt=0.020, bld=14.757); cpu 0.099 s on 1 threads; allocated 27.477 MB\n[exit 0]\n",
+  "sim_log_tail": " +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch (stem ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25175000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3024787220\nclocks: 1512393610\nblocks: 91\ntable_rebuilt: 0\nopen.project: ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3596\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch --name ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: d1cd09273f10b3566cbf25b963775218\nderive done: error None, tb_v1_check match, pngs 32 written, 32 linked, cpu 10.96 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky26a/tt_um_AlephNaNsea_space_time_waves_and_filaments/scratch/ /backups/ttvga-staging/ttsky26a_tt_um_AlephNaNsea_space_time_waves_and_filaments.new/\n",
+  "finished": "2026-11-28T18:42:35+00:00",
   "verdict": "ok",
-  "reason": "32 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 12.47% of pixels change per frame, 4 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "32 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 12.47% of pixels change per frame, 4 colours)"
 }

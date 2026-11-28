@@ -1,0 +1,41 @@
+id: ttsky26b/tt_um_peterhan_ReactionGame
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 7
+store: ttsky26b_tt_um_peterhan_ReactionGame_centre-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 44d8d9362eaaf5c06e403f24cbae1a62
+window_offset: 0 0
+porches: 48 33
+outside: 0
+suggested_offset: 0 0
+colour_changes: 10054752
+colour_changes_off_grid: 0
+distinct:
+afe808b3e27819daaa0078fd93c6cdfd
+24c337ed15331831946f501698b63986
+cef521988f5e4b5aa906bb99b6479aed
+5267e37de01224bb449334f830416dd4
+7248ba374621acc081730e32558ccedb
+d8d85cd3edca94469024484fd6d769c4
+673172800a015690d4069b40e3fdff5d
+runs:
+0 173 0 2072667 0
+173 1 1 74732667 0
+174 208 2 75152667 0
+382 834 3 162512667 0
+1216 2 4 512792667 0
+1218 1 5 513632667 0
+1219 205 3 514052667 0
+1424 3 6 600152667 0
+1427 2144 3 601412667 0

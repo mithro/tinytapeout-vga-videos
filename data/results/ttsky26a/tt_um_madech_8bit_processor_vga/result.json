@@ -2,16 +2,20 @@
   "id": "ttsky26a/tt_um_madech_8bit_processor_vga",
   "shuttle": "ttsky26a",
   "macro": "tt_um_madech_8bit_processor_vga",
-  "started": "2026-09-17T01:44:48+00:00",
+  "started": "2026-11-28T18:34:41+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 5.8,
-    "build": 15.7,
-    "simulate": 801.9,
-    "encode": 75.9
+    "fetch": 7.2,
+    "build": 16.2,
+    "simulate": 725.6,
+    "derive": 81.9,
+    "encode": 170.1,
+    "publish": 1.6
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": "cs0=0,cs1=6,cs2=7,sck=3,sd0=1,sd1=2",
+  "trace": {
+    "file": "ttsky26a_tt_um_madech_8bit_processor_vga_trace.vgch.zst",
+    "sha256": "a9e484dbf6c16cb633cd19cfa2c92be16db47feb0c17d9ac477dc20fde9bfe6e",
+    "bytes": 199926425,
+    "blocks": 594,
+    "clocks": 1512393611,
+    "uo_out_xxh3_128": "c315e7a128547512c1aab525710e3dc8",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 0,
+        "suggested_offset": [
+          0,
+          0
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "a9e484dbf6c16cb633cd19cfa2c92be16db47feb0c17d9ac477dc20fde9bfe6e",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 81.435,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25175000,
     "first_sync_clock": 11,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1512393611,
     "sim_seconds": 60.075,
-    "wall_seconds": 801.8,
-    "clocks_per_wall_second": 1886295,
+    "wall_seconds": 725.5,
+    "clocks_per_wall_second": 2084533,
     "ffmpeg_status": 0,
     "audio_driven": true,
     "audio_transitions": 0,
@@ -70,7 +134,7 @@
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_10s.webm": {
       "bytes": 27641,
-      "sha256": "bfa6941de06ecfbdfb5abdea429ef7c8790a718fabe142e5de21003dc7d991bb"
+      "sha256": "45596d6c0bea3982b533ca82337430e253cf745e05e7a5fdd964d1ea2835bbef"
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_30s.mp4": {
       "bytes": 112961,
@@ -78,7 +142,7 @@
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_30s.webm": {
       "bytes": 81860,
-      "sha256": "d5721a6b1b8a17d6b6e24a28018302be591c595203429c1915a65c22ca2ffefa"
+      "sha256": "bf4ac6bcc01d0f2e506c76a5568533a51b164e66d7916ce663c2728f6b2f16cc"
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4": {
       "bytes": 223499,
@@ -86,7 +150,7 @@
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm": {
       "bytes": 163150,
-      "sha256": "91d1c2cb2c4af3d7e56d55629363d54b9d3366ce4bc7befa8e7d86d3ce113569"
+      "sha256": "94f8c8a9cc73c042ac29ddb5912446028afc19925dcfdd20d37ef98aefbca3b6"
     },
     "ttsky26a_tt_um_madech_8bit_processor_vga_contact.png": {
       "bytes": 6090,
@@ -101,14 +165,11 @@
       "sha256": "0988a6295af454f1f426ebff4643afe389950c66b6b4f8fa26ef5be29ac4e176"
     }
   },
-  "build_log_tail": "ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/decoder.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/executor.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/loader_storer.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/loader.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/storer.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/register.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.696 MB sources in 583 modules, into 0.128 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 15.581 s (elab=0.041, cvt=0.037, bld=15.446); cpu 0.135 s on 1 threads; allocated 28.199 MB\n[exit 0]\n",
-  "sim_log_tail": "4 sd3=5 cs1=6 cs2=7 (flash: test pattern)\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1 distinct, 3596 uniform, 1 colours, 0.000% of pixels change per frame, 0.0% ever), 1512393611 clocks in 801.8s wall (1.89 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:59:47+00:00",
+  "build_log_tail": "_um_madech_8bit_processor_vga/repo/src/storer.v /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/repo/src/register.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.696 MB sources in 583 modules, into 0.128 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 16.040 s (elab=0.033, cvt=0.030, bld=15.932); cpu 0.108 s on 1 threads; allocated 28.328 MB\n[exit 0]\n",
+  "sim_log_tail": "e-low, vsync active-low, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1 distinct, 3596 uniform, 1 colours, 0.000% of pixels change per frame, 0.0% ever), 1512393611 clocks in 725.5s wall (2.08 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_madech_8bit_processor_vga/ttsky26a_tt_um_madech_8bit_processor_vga_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch/ttsky26a_tt_um_madech_8bit_processor_vga_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch (stem ttsky26a_tt_um_madech_8bit_processor_vga, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch/ttsky26a_tt_um_madech_8bit_processor_vga_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25175000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3024787222\nclocks: 1512393611\nblocks: 594\ntable_rebuilt: 0\nopen.project: ttsky26a/tt_um_madech_8bit_processor_vga\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3596\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch/ttsky26a_tt_um_madech_8bit_processor_vga_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch --name ttsky26a_tt_um_madech_8bit_processor_vga --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch/ttsky26a_tt_um_madech_8bit_processor_vga_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: c315e7a128547512c1aab525710e3dc8\nderive done: error None, tb_v1_check match, pngs 1 written, 1 linked, cpu 81.44 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky26a/tt_um_madech_8bit_processor_vga/scratch/ /backups/ttvga-staging/ttsky26a_tt_um_madech_8bit_processor_vga.new/\n",
+  "finished": "2026-11-28T18:51:24+00:00",
   "verdict": "blank",
-  "reason": "3596/3596 frames are black (640x480@60)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "3596/3596 frames are black (640x480@60)"
 }

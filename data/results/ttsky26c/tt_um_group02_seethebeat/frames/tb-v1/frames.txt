@@ -1,0 +1,21 @@
+id: ttsky26c/tt_um_group02_seethebeat
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 800
+height: 600
+mode: 800x600@60
+clock_hz: 40000000
+clocks_per_pixel: 1
+capture_after_clock: 2686976
+frame_clocks: 663168
+frames: 3619
+distinct_frames: 1
+store: ttsky26c_tt_um_group02_seethebeat_tb-v1_frames.rgb6.zst
+store_length: 480000
+store_xxh3_128: 11ecac7ae120acebb63692177692751e
+distinct:
+11ecac7ae120acebb63692177692751e
+runs:
+0 3619 0 3291562 0

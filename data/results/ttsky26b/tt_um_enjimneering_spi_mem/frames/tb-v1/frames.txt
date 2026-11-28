@@ -1,0 +1,19 @@
+id: ttsky26b/tt_um_enjimneering_spi_mem
+status: no-sync
+sampler: tb-v1
+sampler_status: no-sync
+pixel_format: rgb6
+width: 0
+height: 0
+mode: unknown
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 25000000
+frame_clocks: 0
+frames: 0
+distinct_frames: 0
+store: ttsky26b_tt_um_enjimneering_spi_mem_tb-v1_frames.rgb6.zst
+store_length: 0
+store_xxh3_128: 99aa06d3014798d86001c324468d497f
+distinct:
+runs:
