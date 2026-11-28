@@ -238,7 +238,7 @@ and the blob of [`ttvga/tools.toml`](../ttvga/tools.toml), computed by
 [`harness_version()`](../ttvga/remote.py) in `ttvga/remote.py`, and `encode.py` is
 in that tree, so this change gives the harness a new key. Read the current one
 from the `harness` field of a project's `result.json`, from `harness/HARNESS_VERSION`
-on the host (written by `tt-vga sync`), or by calling `harness_version()`. The
+on the host (written by `tt-vga sync`, and by `tt-vga queue start` unless it is given `--no-sync`), or by calling `harness_version()`. The
 Task 23 results carry the old key, `59f0c3ec757cf23f`, so
 `--redo-unless-harness <the new key>` runs all 408 projects again. That is a full
 re-simulation, not a re-encode: about 129 job-hours, 5.4 h at 24 jobs. Every
