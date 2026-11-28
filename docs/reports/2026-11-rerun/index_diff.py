@@ -4,7 +4,9 @@ Run from the repository root:
   uv run --no-project docs/reports/2026-11-rerun/index_diff.py [REPO_DIR] [BASE_REV]
 
 REPO_DIR (default: the repository holding this script) supplies the working-tree
-data/index.json; BASE_REV (default: main) supplies the old one via git show.
+data/index.json; BASE_REV (default: 148ccf5, the commit that produced the 2026-09-17 index) supplies the
+old one via git show. The output matches index_diff.out when the working tree holds the
+2026-11-28 index: the main checkout before the Step 6 commit, any checkout after it.
 For each file kind (suffix) it prints the changed, unchanged, added and removed
 file counts and the number of projects with a changed file of that kind.
 """
@@ -15,7 +17,7 @@ import sys
 from pathlib import Path
 
 repo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
-base = sys.argv[2] if len(sys.argv) > 2 else "main"
+base = sys.argv[2] if len(sys.argv) > 2 else "148ccf5"
 
 
 def shas(doc):
