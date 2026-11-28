@@ -185,6 +185,77 @@ libvpx spells the ceiling differently from x264: once `-crf` is given, `-b:v`
 stops being a target and becomes the ceiling, so it carries it there where
 x264 takes `-maxrate`.
 
+## Why the same capture always gives the same bytes
+
+The published files are compared by sha256, so an encode has to give the same
+bytes for the same capture. Two things stopped it, found in Task 23 when a
+re-run that had changed nothing changed 74 of 408 60 s MP4s and every WebM
+([the report](reports/2026-11-rerun/mp4-encoder.md)).
+
+- libx264 with the bit rate ceiling (VBV) and more than one thread. Each
+  frame's bit budget is set partly from estimates for frames other threads are
+  still encoding, so the stream depends on thread timing and differs on every
+  run, on a quiet host too. The encode runs `-threads 1`, which gives the same
+  bytes every time. Without the ceiling, or with it and one thread, two encodes
+  were identical; with it and two threads, or sliced threads, they were not.
+- Random values in the container. Matroska writes random TrackUIDs and the tag
+  TrackUIDs that refer to them: 16 bytes differ between two WebMs of the same
+  VP9 stream, 32 with an audio track. Every command that writes an MP4 or WebM,
+  encode or stream copy, carries `-fflags +bitexact -flags +bitexact`, which
+  also drops the libavformat version tags from the MP4 (the WebM keeps its
+  `SOFTWARE=Lavf...` tag, copied from the capture). It also makes the AAC encoder use
+  its C float code instead of SIMD: the AAC bytes change once, the decoded audio
+  differs by 161 dB PSNR (nothing audible), and the output no longer depends on
+  the CPU. The x264 version and options SEI stays, as it is the same on every
+  run of one toolchain.
+
+VP9 needed only the second: encoded four times with `-threads 4 -row-mt 1`, the
+streams were identical and the files differed only in those bytes. The
+poster, contact sheet and animation are cut from the MP4, so they follow it.
+Determinism holds for one ffmpeg build; a different build can give different
+bytes.
+
+### What `-threads 1` costs
+
+Measured on a 60 s noisy clip at the bit rate ceiling, 640x480 scaled to
+1280x960, with the production arguments:
+
+| CPU limit             | Clip  | Auto threads | `-threads 1` |
+| --------------------- | ----- | -----------: | -----------: |
+| `CPUQuota=200%` scope | noisy | 353 s        | 314 s        |
+| Two cores             | noisy | 161 s        | 287 s, 304 s |
+| Two cores             | busy  | 86 s         | 143 s        |
+| Two cores             | light | 29 s         | 46 s         |
+
+The job scope limits ffmpeg to `CPUQuota=200%`, and there x264 still starts 30
+threads, which the quota throttles to two cores; one thread was no slower. Pinned
+to two cores, the best case for threads, one thread adds 17 to 143 s per project.
+
+### What it does to the harness key
+
+`HARNESS_VERSION` is a hash of the git tree of [`ttvga/harness`](../ttvga/harness)
+and the blob of [`ttvga/tools.toml`](../ttvga/tools.toml), computed by
+[`harness_version()`](../ttvga/remote.py) in `ttvga/remote.py`, and `encode.py` is
+in that tree, so this change gives the harness a new key. Read the current one
+from the `harness` field of a project's `result.json`, from `harness/HARNESS_VERSION`
+on the host (written by `tt-vga sync`, and by `tt-vga queue start` unless it is given `--no-sync`), or by calling `harness_version()`. The
+Task 23 results carry the old key, `59f0c3ec757cf23f`, so
+`--redo-unless-harness <the new key>` runs all 408 projects again. That is a full
+re-simulation, not a re-encode: about 129 job-hours, 5.4 h at 24 jobs. Every
+published sha256 changes once, AAC included. Any further edit under
+`ttvga/harness` or `ttvga/tools.toml` changes the key again. Push the new harness
+to the host only after the publish steps of the current campaign are finished, or
+one campaign would mix two harnesses.
+
+### The test
+
+[`tests/test_encode_determinism.py`](../tests/test_encode_determinism.py) pins
+this against the real ffmpeg: it encodes a small noisy capture twice and compares
+the sha256 of all six clips and three previews. It is marked `slow` (about 70 s),
+so the default run leaves it out: `uv run pytest -m slow tests/test_encode_determinism.py`.
+It skips when ffmpeg or one of the four encoders is missing. Without the fix it
+fails on every output.
+
 ## How the shorter clips are cut
 
 The 30 s and 10 s clips are copied out of the 60 s one rather than encoded
