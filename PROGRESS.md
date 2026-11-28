@@ -16,15 +16,16 @@ What ran:
 - The results merged at [`fd6b16f`](https://github.com/mithro/tinytapeout-vga-videos/commit/fd6b16f), which is the pin in [docs/consumers.md](docs/consumers.md) ([`b6b60df`](https://github.com/mithro/tinytapeout-vga-videos/commit/b6b60df)).
 
 Published:
-- `tt-vga verify --host big` printed `VERIFIED: yes`, with 421 of 421 frames projects without a problem. `tt-vga verify --server-stale` found 0 stale files.
+- [`tt-vga verify`](ttvga/harness/verify.py) printed `VERIFIED: yes`, with 421 of 421 frames projects without a problem. `tt-vga verify --server-stale` found 0 stale files.
 - The index carries 357 links to the FPGA bitstreams, merged at [`bd6a40c`](https://github.com/mithro/tinytapeout-vga-videos/commit/bd6a40c).
-- The upload listing takes 173 to 180 s per run for 1,157,644 files, under the 240 s threshold of Ruling BO. The one run that took 1596 s (the next took 152 s) carried the Step 7 mirror's 3,672 clip files (25.9 GB): the tool's duration spans the transfer as well as the listing, and `rsync.log` shows the new `tt07/tt_um_rejunity_vga` 60 s mp4 transferred at 2026-11-28T21:56:36Z in that run (the listing log is local and not committed).
+- The upload listing takes 152 to 180 s per run for 1,157,609 to 1,157,644 files, under the 240 s threshold of Ruling BO ([docs/publishing.md](docs/publishing.md#logging-the-listing-on-every-re-run)). The one run that took 1596 s (the next took 152 s) carried the Step 7 mirror's 3,672 clip files (25.9 GB): the tool's duration spans the transfer as well as the listing, and `rsync.log` shows the new `tt07/tt_um_rejunity_vga` 60 s mp4 transferred at 2026-11-28T21:56:36Z in that run (the listing log is local and not committed).
 
 The clips changed on re-encode although the frames did not. There were two causes. The MP4s changed because libx264 with VBV and more than one thread gives a different file each time from the same input. Every one of the 1,224 WebMs changed because the container writes a random Matroska TrackUID. [PR 2](https://github.com/mithro/tinytapeout-vga-videos/pull/2) ([`8bc2c4f`](https://github.com/mithro/tinytapeout-vga-videos/commit/8bc2c4f)) fixed it with `-threads 1` and bitexact muxing; the evidence is in [mp4-encoder.md](docs/reports/2026-11-rerun/mp4-encoder.md) and the settings in [docs/video-format.md](docs/video-format.md). That change alters the harness key, so the next `--redo-unless-harness` run re-simulates all 408 projects (about 129 job-hours); see "What it does to the harness key" in [docs/video-format.md](docs/video-format.md#what-it-does-to-the-harness-key).
 
 Open:
 - centre-v2 (the corrected sampler for [vgacap issue 100](https://github.com/mithro/vgacap/issues/100)) is pending owner review.
 - The table of projects that agree frame for frame is still to fill in ([docs/consumers.md](docs/consumers.md), "To fill in later").
+- [docs/publishing.md](docs/publishing.md) still tells readers to run `tt-vga index --upload` before mirroring, which publishes an index without the FPGA links. A follow-up PR documents the Step 7 sequence (mirror with `--fpga-ids-out`, index with `--fpga-ids --upload`, mirror again).
 
 ## 2026-11-27: the FNV files moved to frames/tb-v1 (plan Task 17)
 
