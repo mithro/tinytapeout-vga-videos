@@ -155,7 +155,7 @@ def compare(repo: Path, base: str, results: Path) -> dict:
             rep["new_projects"].append({"id": pid, "check": check_result(results / pid / "result.json") or "ok"})
     bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"] or rep["header_diffs"] \
         or any(d["check"] != "ok" for d in rep["new_projects"])
-    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0  
+    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0
     return rep
 
 
