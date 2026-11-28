@@ -10,11 +10,13 @@ Project list and metadata come from
 the simulator conventions come from the
 [Tiny Tapeout VGA Playground](https://github.com/TinyTapeout/vga-playground).
 
-Status: design under review. See `PROGRESS.md` for the work log and
-`docs/superpowers/specs/2026-09-15-vga-videos-design.md` for the design.
+Status: every project whose pinout matches the Tiny VGA Pmod (440) has been run, and 408 have clips ([docs/status.md](docs/status.md)). The clips, the frames and the traces are published at
+<https://data.wafer.space/big-storage/tinytapeout-vga-videos/> ([docs/publishing.md](docs/publishing.md)). The latest
+full re-run is [docs/reports/2026-11-rerun.md](docs/reports/2026-11-rerun.md). See [PROGRESS.md](PROGRESS.md) for the work log
+and [the design](docs/superpowers/specs/2026-09-15-vga-videos-design.md) for the design.
 
 Simulations run on a remote host under a dedicated unprivileged user; see
-`docs/host-setup.md`. The repository never names the host.
+[docs/host-setup.md](docs/host-setup.md). The repository never names the host.
 
 ## What comes out
 
@@ -62,7 +64,7 @@ uv run tt-vga targets                   # data/targets.json from the project-sea
 uv run tt-vga host-check --host NAME    # NAME from ~/.config/tinytapeout-vga-videos/config.toml, or user@host
 uv run tt-vga bootstrap  --host NAME    # install the pinned toolchain into the host user's home
 uv run tt-vga sync       --host NAME    # copy harness, targets and overrides
-uv run tt-vga queue start --host NAME --jobs 40 [--only tt08,ttsky26a/tt_um_x] [--redo]
+uv run tt-vga queue start --host NAME --jobs 40 [--only tt08,ttsky26a/tt_um_x] [--redo | --redo-unless-harness KEY] [--tb-v1]
 uv run tt-vga queue status|stop|kill --host NAME
 uv run tt-vga collect    --host NAME    # pull new result.json and frames/ files into data/results/
 uv run tt-vga analyze                   # verdict per project
@@ -71,7 +73,10 @@ uv run tt-vga report                    # docs/status.md and data/status.json
 
 The queue runs in a `tmux` session on the host and can be stopped and
 restarted at any time; finished projects are skipped unless `--redo` is
-given. Per-project tweaks (clock, inputs, gamepad buttons, extra Verilator
+given. `--redo-unless-harness KEY` skips only the projects already done under
+the harness key `KEY`; the key changes with every edit under
+[`ttvga/harness`](ttvga/harness) or [`ttvga/tools.toml`](ttvga/tools.toml)
+([docs/video-format.md](docs/video-format.md#what-it-does-to-the-harness-key)). Per-project tweaks (clock, inputs, gamepad buttons, extra Verilator
 flags, source patches, skip) go in `overrides/<shuttle>/<macro>.yaml`; the
 format is documented at the top of `ttvga/overrides.py`.
 
@@ -88,11 +93,15 @@ implementation (an FPGA build, say) pixel for pixel. The hash is FNV-1a 64 over
 the frame as native-resolution RGB888, but its offset basis is
 `0x14650fb0739d0383` rather than the standard `0xcbf29ce484222325` (a digit was
 lost from the constant in [`ttvga/harness/tb.cpp`](ttvga/harness/tb.cpp)), so a standard FNV library
-will not match; the file states it as `hash_offset_basis`. These files were
-converted from the old `frame_hashes.txt` by
-[`scripts/convert_frame_hashes.py`](scripts/convert_frame_hashes.py)
-with the hash lines unchanged; `result.json`'s `tb_v1` says whether they come
-from the current trace. What other tools should read, and the exact stimulus,
+will not match; the file states it as `hash_offset_basis`. The hash lines are
+byte-identical to the original `frame_hashes.txt` files
+([`scripts/convert_frame_hashes.py`](scripts/convert_frame_hashes.py) moved them), and the 2026-11-28
+re-run reproduced all 408 ([report](docs/reports/2026-11-rerun.md)). `result.json`'s `tb_v1` says whether
+they come from the current trace.
+
+The re-run also kept each project's raw trace. From it, two samplers write
+`frames/<sampler>/frames.txt` (`tb-v1` and `centre-v1`), and the archive's `frames/<s>/<m>/` holds the trace, the
+distinct frames, PNGs and a page per sampler. What other tools should read, and the exact stimulus,
 is in [docs/consumers.md](docs/consumers.md).
 
 ### Asking an agent why a video is wrong
@@ -114,9 +123,8 @@ the pipeline is being developed; a pass over every failure is a later step.
 ## Decisions so far
 
 - Phase 1 is RTL simulation with Verilator; gate-level simulation is phase 2.
-- Videos, posters and contact sheets stay on the simulation host for now; a
-  few examples are committed for documentation. Long-term hosting and
-  YouTube (with title card and outro) come later.
+- Videos, posters, contact sheets, traces and frames are published in the archive ([docs/publishing.md](docs/publishing.md));
+  a few examples are committed for documentation. YouTube (with title card and outro) comes later.
 - Static output counts as a success that may need more stimulus.
 - Automated AI diagnosis of every failure is a late step and is only run
   after discussion; ad hoc diagnosis is used while developing.
