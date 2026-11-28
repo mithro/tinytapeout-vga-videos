@@ -15,7 +15,7 @@ With a web server configured for user directories that is
 
 <https://HOST/~ttvga/>
 
-and the index's links are relative, so every clip is reachable from it.
+and the index's links to the clips are relative, so every clip is reachable from it. Its links to the FPGA bitstreams are absolute, to the archive.
 
 ## Permissions
 
@@ -105,9 +105,34 @@ unprefixed previews. Those are a capture format no browser will play, they are
 
 **Check what you are publishing first.** An onward sync of this kind is
 typically append-only: deleting a file from the source does not unpublish the
-copy already on the far server. Run `--dry-run`, and regenerate the index
-(`tt-vga index --upload`) before mirroring, so the page being published points
-at files that exist.
+copy already on the far server. Run `--dry-run` first.
+
+The mirror also leaves out the FPGA bitstreams (`<id>-<sha12>.bin`) and
+[`fpga-library.json`](consumers.md#what-to-read-in-the-archive) in the destination: they belong to the FPGA session, and
+[`tt-vga verify`](../ttvga/harness/verify.py) never lists them as stale
+(`FOREIGN_PATTERNS`).
+
+### The publishing sequence
+
+The index links each project to its bitstream only if it is told which projects
+have one in the archive. The sequence that does this (plan Task 23, Step 7):
+
+```
+tt-vga mirror --host big --as-user <user> --dest <archive> --fpga-ids-out tmp/fpga-ids.txt
+tt-vga index  --host big --fpga-ids tmp/fpga-ids.txt --upload
+tt-vga mirror --host big --as-user <user> --dest <archive>
+```
+
+1. The first mirror copies the clips and writes `tmp/fpga-ids.txt`: the
+   `<shuttle>/<macro>` ids that have a bitstream in `<archive>`.
+2. `tt-vga index --fpga-ids tmp/fpga-ids.txt --upload` regenerates the index with
+   the FPGA links and puts it next to the clips on the host.
+3. The second mirror carries that index to the archive.
+
+`tt-vga index --upload` on its own, without `--fpga-ids`, publishes an index
+without the FPGA links (357 of them after the Task 23 re-run). Run it only in this sequence.
+The index is regenerated before the second mirror, so the page being published
+points at files that exist.
 
 ## Frames upload
 
@@ -139,9 +164,15 @@ lengthens every run, whether or not anything changed. The pilot measured it
 | with the pilot's 11 projects | 102,579 | 31 |
 | projected: 408 projects, centre-v1 only | 547,544 | 107 |
 | projected: 408 projects, both samplers | 1,094,642 | 189 |
+| measured after the Task 23 re-run | 1,157,644 | 176 |
 
-The projection extrapolates about ten times past what was measured, so it is
-checked as the files arrive.
+The projection extrapolated about ten times past what was measured, so it was
+checked as the files arrived; the measured listing, a median of 176 s over 11 runs (152 to 180 s, 1,157,609 to 1,157,644 files), was below the projection.
+
+A run that carries a large mirror spans the transfer as well as the listing, so
+its logged duration is longer. The run that carried the Step 7 mirror's 3,672
+clip files (25.9 GB) took 1596 s; the next run took 152 s. Read such a run as
+the transfer, not as the listing.
 
 ### Logging the listing on every re-run
 
