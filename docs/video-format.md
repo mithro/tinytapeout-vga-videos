@@ -185,6 +185,39 @@ libvpx spells the ceiling differently from x264: once `-crf` is given, `-b:v`
 stops being a target and becomes the ceiling, so it carries it there where
 x264 takes `-maxrate`.
 
+## Why the same capture always gives the same bytes
+
+The published files are compared by sha256, so an encode has to give the same
+bytes for the same capture. Two things stopped it, found in Task 23 when a
+re-run that had changed nothing changed 74 of 408 60 s MP4s and every WebM.
+
+- libx264 with the bit rate ceiling (VBV) and more than one thread. Each
+  frame's bit budget is set partly from estimates for frames other threads are
+  still encoding, so the stream depends on thread timing and differs on every
+  run, on a quiet host too. The encode runs `-threads 1`, which gives the same
+  bytes every time. It costs time: about 4 minutes for a 60 s clip that hits the
+  ceiling. Without the ceiling, or with it and one thread, two encodes were
+  identical; with it and two threads, or sliced threads, they were not.
+- Random values in the container. Matroska writes a random TrackUID and
+  SegmentUID, so two WebMs of the same VP9 stream differed in 16 bytes. Every
+  command that writes an MP4 or WebM, encode or stream copy, carries
+  `-fflags +bitexact -flags +bitexact`, which also drops the version strings.
+
+VP9 needed only the second: encoded four times with `-threads 4 -row-mt 1`, the
+streams were identical and the files differed only in those 16 bytes. The
+poster, contact sheet and animation are cut from the MP4, so they follow it.
+
+`tests/test_encode_determinism.py` pins this against the real ffmpeg: it
+encodes a small noisy capture twice and compares the sha256 of all six clips
+and three previews. It is marked `slow` (about 80 s), so the default run leaves
+it out: `uv run pytest -m slow tests/test_encode_determinism.py`. It skips when
+ffmpeg or one of the four encoders is missing. Without the fix it fails on
+every output.
+
+A changed encode changes `HARNESS_VERSION`, since that is a hash of
+`ttvga/harness`. Projects published before this change therefore count as stale
+for `--redo-unless-harness`, which reruns them (and so rewrites their clips) once.
+
 ## How the shorter clips are cut
 
 The 30 s and 10 s clips are copied out of the 60 s one rather than encoded
