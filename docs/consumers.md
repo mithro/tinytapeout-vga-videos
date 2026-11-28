@@ -385,7 +385,7 @@ A published tb-v1 in the pre-XXH3 format cannot be left in place: the run fails 
 
 ## The commit to pin
 
-Pin this repository at [`fd6b16f`](https://github.com/mithro/tinytapeout-vga-videos/commit/fd6b16f), the merge of the plan Task 23 re-run results. The [re-run report](reports/2026-11-rerun.md) describes what changed.
+Pin this repository at [`fd6b16f`](https://github.com/mithro/tinytapeout-vga-videos/commit/fd6b16f2cb2d3691a0430c2ef02871552b040d25), the merge of the plan Task 23 re-run results. The [re-run report](reports/2026-11-rerun.md) describes what changed.
 
 ## To fill in later
 
