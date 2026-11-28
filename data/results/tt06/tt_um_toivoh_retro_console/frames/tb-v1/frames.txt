@@ -1,0 +1,21 @@
+id: tt06/tt_um_toivoh_retro_console
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 50350000
+clocks_per_pixel: 2
+capture_after_clock: 2555904
+frame_clocks: 840000
+frames: 3596
+distinct_frames: 1
+store: tt06_tt_um_toivoh_retro_console_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: f356f76a71c18f05221f2123042fb5ce
+distinct:
+f356f76a71c18f05221f2123042fb5ce
+runs:
+0 3596 0 3361843 0

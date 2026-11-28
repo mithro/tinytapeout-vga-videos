@@ -1,0 +1,35 @@
+id: ttihp25a/tt_um_rebeccargb_vga_timing_experiments
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1245184
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 5
+store: ttihp25a_tt_um_rebeccargb_vga_timing_experiments_centre-v1_frames.rgb6.zst
+store_length: 1536000
+store_xxh3_128: 2706994ca61a36e809f2d254d0e7443b
+window_offset: 0 0
+porches: 48 33
+outside: 1087
+suggested_offset: -1 -1
+colour_changes: 379726395
+colour_changes_off_grid: 0
+distinct:
+800cc3df8a0709a583a7e48220e9f640
+9ede2be201d3c19264dc0695422f0964
+f356f76a71c18f05221f2123042fb5ce
+3391bc13e8e0e2d59c681cc482cf364a
+901bc779f1710582893c18a925b7b211
+runs:
+0 1194 0 1656762 0
+1194 1 1 503136762 0
+1195 1198 2 503556762 0
+2393 1 3 1006716762 0
+2394 1202 4 1007136762 0

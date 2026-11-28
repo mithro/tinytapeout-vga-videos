@@ -1,0 +1,27 @@
+id: ttsky26c/tt_um_vga_ca
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 4
+store: ttsky26c_tt_um_vga_ca_tb-v1_frames.rgb6.zst
+store_length: 1228800
+store_xxh3_128: 71ee030e05a293d40482108cd0f2313f
+distinct:
+808ddc77f6c7cb4c0aa123aa48678693
+7e168980a9415b8d9412b0d25f4fbfb7
+76f4d2db291f7b63de6594770c38e63a
+09bfe8627299de18afd03f2fb4204b7b
+runs:
+0 1 0 2073610 0
+1 6 1 2493610 0
+7 6 2 5013610 0
+13 3583 3 7533610 0

@@ -1,0 +1,41 @@
+id: ttsky26b/tt_um_rv32_vga
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 7
+store: ttsky26b_tt_um_rv32_vga_centre-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 3349a6cfc14b2927e1f88b03568f7505
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: -1 -1
+colour_changes: 5985719
+colour_changes_off_grid: 0
+distinct:
+60ef7fcbb55a21b9abc4e2f113e8ac16
+d482689024f56d40ed5160588469d6ba
+55679d2ea548224a1c5aa9b7ae34cd75
+4a4021de08243374150a5a90cb6a7b2a
+e61b253ee414b8defb34d04baf2f8bf5
+67d910f4dbeae9854f52aecac4b8acba
+0d0d0b86c98ebc202d5f1c730045c90c
+runs:
+0 173 0 2072666 0
+173 1 1 74732666 0
+174 2 2 75152666 0
+176 1 3 75992666 0
+177 204 0 76412666 0
+381 1 4 162092666 0
+382 2 5 162512666 0
+384 1 6 163352666 0
+385 3186 0 163772666 0

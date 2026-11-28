@@ -1,0 +1,34 @@
+id: ttihp0p2/tt_um_rebeccargb_vga_pride
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 4
+store: ttihp0p2_tt_um_rebeccargb_vga_pride_centre-v1_frames.rgb6.zst
+store_length: 1228800
+store_xxh3_128: ae3a5ecf6d804757453693980a0d2b08
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: -1 -1
+colour_changes: 28703035
+colour_changes_off_grid: 0
+distinct:
+b0ca95f0f3ba62bcab22c94e07214768
+2170b1b8a6331e07725df7fdb621e7ff
+4df749f003d435a8e958737c6552f9b2
+0be185b7f94e29348ad514eb72b845e6
+runs:
+0 174 0 2072666 0
+174 1 1 75152666 0
+175 209 2 75572666 0
+384 1 3 163352666 0
+385 3211 0 163772666 0

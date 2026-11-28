@@ -2,16 +2,20 @@
   "id": "ttsky26a/tt_um_kilian_interference",
   "shuttle": "ttsky26a",
   "macro": "tt_um_kilian_interference",
-  "started": "2026-09-17T01:34:04+00:00",
+  "started": "2026-11-28T18:13:59+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 2.7,
-    "build": 19.4,
-    "simulate": 1334.5,
-    "encode": 610.2
+    "fetch": 2.8,
+    "build": 15.2,
+    "simulate": 983.4,
+    "derive": 15.2,
+    "encode": 1329.8,
+    "publish": 0.7
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttsky26a_tt_um_kilian_interference_trace.vgch.zst",
+    "sha256": "14c7bbc625b4b2a7d676a8b412deba4efb0bdb4187efa7492635dfc330caa21b",
+    "bytes": 56440321,
+    "blocks": 181,
+    "clocks": 3024787211,
+    "uo_out_xxh3_128": "1965cf1ce035ad6adcb27a9c228767a4",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1022,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 2.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 840000,
+        "mode_frame_clocks": 840000,
+        "outside": 382,
+        "suggested_offset": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3596,
+      "distinct_frames": 1022,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 2.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 840000,
+        "line_clocks": 1600,
+        "lines": 525,
+        "mode_line_clocks": 1600,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "14c7bbc625b4b2a7d676a8b412deba4efb0bdb4187efa7492635dfc330caa21b",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 21.827,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 50350000,
     "first_sync_clock": 784011,
+    "capture_after_clock": 3342336,
     "hsync_active_low": false,
     "vsync_active_low": false,
     "line_clocks": 1600,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 3024787211,
     "sim_seconds": 60.075,
-    "wall_seconds": 1334.4,
-    "clocks_per_wall_second": 2266741,
+    "wall_seconds": 983.3,
+    "clocks_per_wall_second": 3076096,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -65,50 +129,47 @@
   },
   "videos": {
     "ttsky26a_tt_um_kilian_interference_10s.mp4": {
-      "bytes": 14229333,
-      "sha256": "f6f07221f2c4190c2f6fdafa57ba0784785a8bf85b0b82ac3568da94e22602f5"
+      "bytes": 14224256,
+      "sha256": "4550290f3a1192e700e975a848450323f4c682330ca44fb30731cfcdfb7c601d"
     },
     "ttsky26a_tt_um_kilian_interference_10s.webm": {
       "bytes": 10574550,
-      "sha256": "4f2b3f545eb2357155d745d6fd6056006b7cda9686aac33e662594f0cf042474"
+      "sha256": "c1b7dee44f63a743216113abf3439582e58726452a815f73bec3d782f70926f5"
     },
     "ttsky26a_tt_um_kilian_interference_30s.mp4": {
-      "bytes": 42466923,
-      "sha256": "3aedb3d23cfc598899e4400de167d0a33a9cd1bf290ebe5fcc7f63f372d05226"
+      "bytes": 42464139,
+      "sha256": "ae6f964716e265e7b13f6e75dbbc8418ba9653fa701956f296aae4129d115c2a"
     },
     "ttsky26a_tt_um_kilian_interference_30s.webm": {
       "bytes": 32326536,
-      "sha256": "6c6daf3725a3abcb0e5f48b57a73f8bed17c759eec184788684d569a0bcb543a"
+      "sha256": "3ad93bcc41b7738cc3adb5f9f60489525f5e20a323f905f1083d2dc72e569d9c"
     },
     "ttsky26a_tt_um_kilian_interference_60s.mp4": {
-      "bytes": 85819868,
-      "sha256": "eb6bf73755fadcf709d63def86937dc5bc2086b2cc969628eb7d091db923d23f"
+      "bytes": 85826368,
+      "sha256": "307745b12d97e79f30fba677a94bfdeb80e6cbaea2b82395b320131af78ad269"
     },
     "ttsky26a_tt_um_kilian_interference_60s.webm": {
       "bytes": 64542150,
-      "sha256": "01b0f1b46cb6fdcc23c2b34e6b131ee980d55a33360d5ce53877cb49a5e9fb26"
+      "sha256": "85a05a26e3fa99d03295b053b6c4274c46a8c74687e1a8baecbf702b3646e875"
     },
     "ttsky26a_tt_um_kilian_interference_contact.png": {
-      "bytes": 1650648,
-      "sha256": "ae3578f70da979292c661f4b9dffe6790e9f535310627fbabb26ed071ebe9758"
+      "bytes": 1650746,
+      "sha256": "1742da096656bbcf9d803578b923d6fc4e1cd77c89dc644c88d22ed850451af8"
     },
     "ttsky26a_tt_um_kilian_interference_poster.png": {
       "bytes": 268974,
       "sha256": "d427c357580723a9025f7eae8b0456bd2ebc8092d593ad38f99fbcde814e1cfc"
     },
     "ttsky26a_tt_um_kilian_interference_preview.gif": {
-      "bytes": 2632062,
-      "sha256": "28059283e03b7c3089ef6e1f287370e135c2b78b9af3346e4d6da9bc7b4a22ca"
+      "bytes": 2631766,
+      "sha256": "6439fc610a9952101b7302e17a234d0446c36748e4c2335920d31c3f15d67352"
     }
   },
-  "build_log_tail": "rk/ttsky26a/tt_um_kilian_interference/build -O3 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style -Wno-MULTIDRIVEN -Wno-UNOPTFLAT -CFLAGS -std=c++17 -MAKEFLAGS OPT_FAST=-O2 -I/home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/repo/src -y /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/repo/src --relative-includes -v /home/ttvga/ttvga/harness/cells/sky130_polyfill.v /home/ttvga/ttvga/harness/tb.cpp /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/repo/src/project.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.155 MB sources in 570 modules, into 0.126 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 19.195 s (elab=0.045, cvt=0.040, bld=19.050); cpu 0.145 s on 1 threads; allocated 27.707 MB\n[exit 0]\n",
-  "sim_log_tail": "me/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/build/Vtop --clock-hz 50350000 --seconds 60.0 --calib-seconds 1.0 --out /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg\ntb: sync at clock 3342336: line 1600 clocks, 525 lines, hsync active-high, vsync active-high, mode 640x480@60, 2.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1022 distinct, 0 uniform, 22 colours, 3.151% of pixels change per frame, 48.8% ever), 3024787211 clocks in 1334.4s wall (2.27 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T02:06:53+00:00",
+  "build_log_tail": "d_party/libvgacap_zstd.a -pthread /home/ttvga/ttvga/harness/tb.cpp /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/repo/src/project.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.155 MB sources in 570 modules, into 0.126 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 15.049 s (elab=0.032, cvt=0.024, bld=14.963); cpu 0.086 s on 1 threads; allocated 27.832 MB\n[exit 0]\n",
+  "sim_log_tail": "erference --meta override=none --meta simulator=Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod) --meta harness=59f0c3ec757cf23f\ntb: sync at clock 3342336: line 1600 clocks, 525 lines, hsync active-high, vsync active-high, mode 640x480@60, 2.000 clk/px, 640x480 @ 59.940 fps\ntb: ok: 3596 frames (1022 distinct, 0 uniform, 22 colours, 3.151% of pixels change per frame, 48.8% ever), 3024787211 clocks in 983.3s wall (3.08 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm -t 30 -c copy /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.webm -t 10 -c copy /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttsky26a/tt_um_kilian_interference/ttsky26a_tt_um_kilian_interference_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch/ttsky26a_tt_um_kilian_interference_trace.vgch.zst -> /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch (stem ttsky26a_tt_um_kilian_interference, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch/ttsky26a_tt_um_kilian_interference_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 50350000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 6049574422\nclocks: 3024787211\nblocks: 181\ntable_rebuilt: 0\nopen.project: ttsky26a/tt_um_kilian_interference\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 3342336\nclose.status: ok\nclose.frames: 3596\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch/ttsky26a_tt_um_kilian_interference_trace.vgch.zst --out /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch --name ttsky26a_tt_um_kilian_interference --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch/ttsky26a_tt_um_kilian_interference_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: 1965cf1ce035ad6adcb27a9c228767a4\nderive done: error None, tb_v1_check match, pngs 2044 written, 0 linked, cpu 21.83 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttsky26a/tt_um_kilian_interference/scratch/ /backups/ttvga-staging/ttsky26a_tt_um_kilian_interference.new/\n",
+  "finished": "2026-11-28T18:53:08+00:00",
   "verdict": "ok",
-  "reason": "1022 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 3.15% of pixels change per frame, 22 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "1022 distinct frames of 3596 (640x480@60, 640x480, 59.9 fps, 3.15% of pixels change per frame, 22 colours)"
 }

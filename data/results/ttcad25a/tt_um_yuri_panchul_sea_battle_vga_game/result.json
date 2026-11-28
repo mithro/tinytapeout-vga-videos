@@ -2,16 +2,20 @@
   "id": "ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game",
   "shuttle": "ttcad25a",
   "macro": "tt_um_yuri_panchul_sea_battle_vga_game",
-  "started": "2026-09-17T00:20:19+00:00",
+  "started": "2026-11-28T15:32:51+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.2,
-    "build": 18.3,
-    "simulate": 591.5,
-    "encode": 95.1
+    "fetch": 1.5,
+    "build": 30.3,
+    "simulate": 796.9,
+    "derive": 46.2,
+    "encode": 469.7,
+    "publish": 1.3
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_trace.vgch.zst",
+    "sha256": "d9db9e3ec9d8770331fc13501b4ee68a184e7a291f29ac1cfe35d8992a52358f",
+    "bytes": 16189872,
+    "blocks": 88,
+    "clocks": 1382193611,
+    "uo_out_xxh3_128": "2ffec7a6237b266d9d9794d37751bb7d",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3286,
+      "distinct_frames": 2702,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 1119,
+        "suggested_offset": [
+          1,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3286,
+      "distinct_frames": 2702,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "d9db9e3ec9d8770331fc13501b4ee68a184e7a291f29ac1cfe35d8992a52358f",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 45.267,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 23000000,
     "first_sync_clock": 12,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1382193611,
     "sim_seconds": 60.095,
-    "wall_seconds": 591.5,
-    "clocks_per_wall_second": 2336943,
+    "wall_seconds": 796.9,
+    "clocks_per_wall_second": 1734528,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -65,50 +129,47 @@
   },
   "videos": {
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.mp4": {
-      "bytes": 2771559,
-      "sha256": "c6bd5dd33f8ad8ac1e3656876d66b4949b0b03b67e9c8ef6a308512185ce1450"
+      "bytes": 2894267,
+      "sha256": "9d586db33490d56cd997d55e6fb59385a35b991b04293cf2aa4b1c78a478b4fc"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.webm": {
       "bytes": 1730914,
-      "sha256": "97f18a153641b27408d0f30fadef01eeb0366e89ff91304d92abdcb0ea5174d5"
+      "sha256": "014e9cc3359707815ec5f3ef6015b761f44e336307da38489347004f3c95aee8"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.mp4": {
-      "bytes": 9182024,
-      "sha256": "50275e852596a0c765ff9dbac8535f84df87bfa30c401c5bea72e47092e0aa5a"
+      "bytes": 9146600,
+      "sha256": "03060f03fe9eac6af1e042fce8ef370428d833a2f32e448243d5ca230051344f"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.webm": {
       "bytes": 5723262,
-      "sha256": "24165a2460e2a12664ed9e53dd9701cfa75a32f8537b2c13ee2da43cafcf7f16"
+      "sha256": "15dc70b215761c6a2f284f3937310785a172f1e9bdde91b3a17566a0d767fad5"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4": {
-      "bytes": 15847258,
-      "sha256": "c6af985c60ad161590d03e670aa24276b8e7509c0fd345915f7630cf224d2867"
+      "bytes": 15792091,
+      "sha256": "3f1c683a124b9445fcb5bc2e8b1746fe5f437af21e478517a75c7ebb119cf827"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm": {
       "bytes": 9295594,
-      "sha256": "253cc03b37f7bcf409c1d239d3894df64c3a1d554ee291410ca6bb3e28c019d1"
+      "sha256": "5b3e33e19b437abdbcf026b6d7862d9aed687c80a660ee61f358c09baeedf643"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_contact.png": {
-      "bytes": 401767,
-      "sha256": "b5d5f5cc543566ee5fea4146cb5448a92eff10c7d60588bb7181bdade6555fc6"
+      "bytes": 396451,
+      "sha256": "b7503212572a99715f00327f3cf7e1f62eb1a57b981f29acec7b6609fa9bbd31"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_poster.png": {
-      "bytes": 3007,
-      "sha256": "f0f61b483ababe7489aa716da5886bfde7e562bc6aa4fde95080d0f423eda381"
+      "bytes": 3044,
+      "sha256": "db7cdb8ef835068818aa7bce20474fdf93e707e59703e2a8fffcbae6b525850c"
     },
     "ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_preview.gif": {
-      "bytes": 7997,
-      "sha256": "c71168b6993832edaa7d4582f25973b7f02045aa0c47790b579ac161707d1cf7"
+      "bytes": 8013,
+      "sha256": "dbff40c1c9a1b7d45d215e3e5073c400a05a88587be71ab218a6c369b35983d5"
     }
   },
-  "build_log_tail": "g-WIDTHCONCAT: /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/repo/src/game_timer.sv:26:34: Unsized numbers/parameters not allowed in replications.\n                                                                                                                         : ... note: In instance 'tt_um_yuri_panchul_sea_battle_vga_game.i_game_and_vga.i_game_top.timer'\n   26 |            if (counter == { width, 1'b0 })\n      |                                  ^\nmake: Entering directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 1.621 MB sources in 584 modules, into 0.231 MB in 6 C++ files needing 0.001 MB\n- Verilator: Walltime 18.106 s (elab=0.056, cvt=0.057, bld=17.921); cpu 0.186 s on 1 threads; allocated 29.020 MB\n[exit 0]\n",
-  "sim_log_tail": "rs, 3.158% of pixels change per frame, 99.6% ever), 1382193611 clocks in 591.5s wall (2.34 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -vf select='not(mod(n\\,205))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T00:32:05+00:00",
+  "build_log_tail": "d_vga.i_game_top.timer'\n   26 |            if (counter == { width, 1'b0 })\n      |                                  ^\nmake: Entering directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 1.621 MB sources in 584 modules, into 0.231 MB in 6 C++ files needing 0.001 MB\n- Verilator: Walltime 30.038 s (elab=0.089, cvt=0.076, bld=29.782); cpu 0.253 s on 1 threads; allocated 29.098 MB\n[exit 0]\n",
+  "sim_log_tail": "\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -vf select='not(mod(n\\,205))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_trace.vgch.zst -> /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch (stem ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 23000000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 2764387222\nclocks: 1382193611\nblocks: 88\ntable_rebuilt: 0\nopen.project: ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3286\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_trace.vgch.zst --out /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch --name ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: 2ffec7a6237b266d9d9794d37751bb7d\nderive done: error None, tb_v1_check match, pngs 2702 written, 2702 linked, cpu 45.27 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttcad25a/tt_um_yuri_panchul_sea_battle_vga_game/scratch/ /backups/ttvga-staging/ttcad25a_tt_um_yuri_panchul_sea_battle_vga_game.new/\n",
+  "finished": "2026-11-28T15:55:18+00:00",
   "verdict": "ok",
-  "reason": "2702 distinct frames of 3286 (640x480@60, 640x480, 54.8 fps, 3.16% of pixels change per frame, 6 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "2702 distinct frames of 3286 (640x480@60, 640x480, 54.8 fps, 3.16% of pixels change per frame, 6 colours)"
 }

@@ -1,0 +1,28 @@
+id: ttsky26b/tt_um_rebeccargb_vga_pride
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 4
+store: ttsky26b_tt_um_rebeccargb_vga_pride_tb-v1_frames.rgb6.zst
+store_length: 1228800
+store_xxh3_128: 2149c3e55388dd6901b6e14498d85140
+distinct:
+b0ca95f0f3ba62bcab22c94e07214768
+5dddc1a93d46267f7306b86ab9e3834b
+4811244447de19a0a63b37e448137992
+8f96eaaaad928f0d25645e89071f2fc4
+runs:
+0 177 0 2073610 0
+177 1 1 76413610 0
+178 209 2 76833610 0
+387 1 3 164613610 0
+388 3208 0 165033610 0

@@ -1,0 +1,33 @@
+id: ttcad25a/tt_um_algofoogle_raybox_zero
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 7
+store: ttcad25a_tt_um_algofoogle_raybox_zero_tb-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 09b962d563d86c5ca7393f31c5ff47e6
+distinct:
+2de855ef23b9a49034d80dae7d1e0743
+48ab2c8f0679f360dbd5c196b9bf54a1
+44985a397fd5d39f7cbe804ec181230f
+c61e009735f22e96f9d07d0afd488122
+c97e0ca5920242aceeb652251c8d1235
+7e8ba013e192237e3adb3037a2aee22c
+a029b14aa75757fff2ead270002755e3
+runs:
+0 176 0 2073610 0
+176 1 1 75993610 0
+177 1 2 76413610 0
+178 208 3 76833610 0
+386 1 4 164193610 0
+387 1 5 164613610 0
+388 3208 6 165033610 0

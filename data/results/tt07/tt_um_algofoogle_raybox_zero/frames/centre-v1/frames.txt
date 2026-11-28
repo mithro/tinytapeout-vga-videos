@@ -1,0 +1,39 @@
+id: tt07/tt_um_algofoogle_raybox_zero
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 7
+store: tt07_tt_um_algofoogle_raybox_zero_centre-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 4fa3fcf65ca219a742172681fc175fd2
+window_offset: 0 0
+porches: 48 33
+outside: 968
+suggested_offset: -1 -1
+colour_changes: 5131527
+colour_changes_off_grid: 0
+distinct:
+093fb09949df956ba9a83a561decbdec
+48065d4a57e2ae3f67fbaf769eff0e9b
+fc629048d66fea692d5fc8ca31cfa31e
+ac4b36012b5b0c0671d51f9555662828
+0c590f2b34fee8b0d9406210e82ce1ec
+ee34aee3e95e4a1d6f1334823fe63cfb
+de2e3e6eb6ff54fba2663ed5c465eaf7
+runs:
+0 174 0 2072666 0
+174 1 1 75152666 0
+175 1 2 75572666 0
+176 206 3 75992666 0
+382 1 4 162512666 0
+383 1 5 162932666 0
+384 3187 6 163352666 0

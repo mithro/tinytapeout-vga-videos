@@ -1,0 +1,34 @@
+== old.mp4
+  Duration: 00:00:10.03, start: 0.000000, bitrate: 12816 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1280x960, 12810 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1280x960, q=2-31, 12810 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+frame=  602 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=1e+03x elapsed=0:00:00.00    
+== new.mp4
+  Duration: 00:00:10.03, start: 0.000000, bitrate: 12801 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1280x960, 12795 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1280x960, q=2-31, 12795 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+frame=  602 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed= 857x elapsed=0:00:00.01    
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:30 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:31 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:32 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:33 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf 
+n:34 mse_avg:7.70 mse_y:7.58 mse_u:3.66 mse_v:12.20 psnr_avg:39.27 psnr_y:39.33 psnr_u:42.49 psnr_v:37.27 
+n:35 mse_avg:7.84 mse_y:7.32 mse_u:4.23 mse_v:13.55 psnr_avg:39.19 psnr_y:39.49 psnr_u:41.87 psnr_v:36.81 
+n:36 mse_avg:9.80 mse_y:9.43 mse_u:4.76 mse_v:16.31 psnr_avg:38.22 psnr_y:38.39 psnr_u:41.35 psnr_v:36.01 
+n:37 mse_avg:6.76 mse_y:6.66 mse_u:4.10 mse_v:9.83 psnr_avg:39.83 psnr_y:39.90 psnr_u:42.00 psnr_v:38.21 
+n:38 mse_avg:8.98 mse_y:8.65 mse_u:4.91 mse_v:14.39 psnr_avg:38.60 psnr_y:38.76 psnr_u:41.22 psnr_v:36.55 
+n:39 mse_avg:9.40 mse_y:9.07 mse_u:5.54 mse_v:14.58 psnr_avg:38.40 psnr_y:38.55 psnr_u:40.70 psnr_v:36.49 
+n:40 mse_avg:9.92 mse_y:9.50 mse_u:5.75 mse_v:15.75 psnr_avg:38.17 psnr_y:38.35 psnr_u:40.54 psnr_v:36.16 
+== offset -1 (old[k+?] vs new)
+frame=   95 fps=0.0 q=-0.0 size=N/A time=00:00:01.58 bitrate=N/A speed=3.17x elapsed=0:00:00.50    frame=  455 fps=455 q=-0.0 size=N/A time=00:00:07.58 bitrate=N/A speed=7.58x elapsed=0:00:01.00    [Parsed_psnr_4 @ 0x7f8734004000] PSNR y:18.063342 u:33.147812 v:23.921965 average:19.519762 min:13.540831 max:37.701319
+== offset 0 (old[k+?] vs new)
+frame=   84 fps=0.0 q=-0.0 size=N/A time=00:00:01.40 bitrate=N/A speed= 2.8x elapsed=0:00:00.50    frame=  422 fps=422 q=-0.0 size=N/A time=00:00:07.03 bitrate=N/A speed=7.03x elapsed=0:00:01.00    [Parsed_psnr_4 @ 0x7ffa70003e40] PSNR y:36.194193 u:37.966020 v:34.725523 average:36.145696 min:33.593899 max:inf
+== offset 1 (old[k+?] vs new)
+frame=  110 fps=0.0 q=-0.0 size=N/A time=00:00:01.83 bitrate=N/A speed=3.67x elapsed=0:00:00.50    frame=  471 fps=471 q=-0.0 size=N/A time=00:00:07.85 bitrate=N/A speed=7.85x elapsed=0:00:01.00    [Parsed_psnr_4 @ 0x7fd698003f80] PSNR y:18.092173 u:33.163315 v:23.948057 average:19.548331 min:18.839082 max:43.046136

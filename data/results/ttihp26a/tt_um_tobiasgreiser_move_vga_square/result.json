@@ -2,18 +2,22 @@
   "id": "ttihp26a/tt_um_tobiasgreiser_move_vga_square",
   "shuttle": "ttihp26a",
   "macro": "tt_um_tobiasgreiser_move_vga_square",
-  "started": "2026-09-17T01:12:19+00:00",
+  "started": "2026-11-28T17:36:37+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": {
     "inputs": "tt_um_tobiasgreiser_move_vga_square.inputs"
   },
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 3.6,
-    "build": 12.5,
-    "simulate": 558.1,
-    "encode": 62.2
+    "fetch": 1.1,
+    "build": 15.6,
+    "simulate": 408.4,
+    "derive": 2.2,
+    "encode": 170.4,
+    "publish": 0.1
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -21,10 +25,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttihp26a_tt_um_tobiasgreiser_move_vga_square_trace.vgch.zst",
+    "sha256": "cf2cba75274cdf5b74a40214f8ec70de99d5cfd53ef96cd6954b9ef4fe3c3660",
+    "bytes": 23679,
+    "blocks": 90,
+    "clocks": 1501893611,
+    "uo_out_xxh3_128": "cb4e7dec1b80c7c3e0333b25f9cfc8cb",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 96,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 62400,
+        "suggested_offset": [
+          0,
+          0
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 96,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "cf2cba75274cdf5b74a40214f8ec70de99d5cfd53ef96cd6954b9ef4fe3c3660",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 2.469,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25000000,
     "first_sync_clock": 11,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -57,8 +121,8 @@
     "long_lines": 0,
     "clocks_simulated": 1501893611,
     "sim_seconds": 60.076,
-    "wall_seconds": 558.0,
-    "clocks_per_wall_second": 2691443,
+    "wall_seconds": 408.4,
+    "clocks_per_wall_second": 3677772,
     "ffmpeg_status": 0,
     "audio_driven": false,
     "audio_transitions": 0,
@@ -72,7 +136,7 @@
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_10s.webm": {
       "bytes": 37202,
-      "sha256": "8dae6f954f7ddd7be207ca3c5fafbd7625d81d177d22573c2cc76d6a1f9b4e3e"
+      "sha256": "abf83e04a2bfa912aa62af0c637041dcc5dd0a96ad6a3e7430a353aa12d7d677"
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.mp4": {
       "bytes": 116302,
@@ -80,7 +144,7 @@
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.webm": {
       "bytes": 113664,
-      "sha256": "7cdc2d3a60a0e5c174f727e4ba412197a5c6c074c3695a90f5ee01ecba6cc9bf"
+      "sha256": "600e7325e725c1c16f9b818af6da6ffb6a773bd69c0b5de49d0d613c3d454183"
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4": {
       "bytes": 226587,
@@ -88,7 +152,7 @@
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm": {
       "bytes": 195456,
-      "sha256": "cc80fbc97fe896286edc5bf0a0a07e216e4dfb918def601164444eb7d85ae84b"
+      "sha256": "8b652465061a7cd9f51558e1d3b09f9a495586fb64c7f88d6891298f80d35f00"
     },
     "ttihp26a_tt_um_tobiasgreiser_move_vga_square_contact.png": {
       "bytes": 7206,
@@ -103,14 +167,11 @@
       "sha256": "6e6840158263da619b2dc94797a7366d7540cbeac4dda287ada1db6df9c95463"
     }
   },
-  "build_log_tail": "CFLAGS -std=c++17 -MAKEFLAGS OPT_FAST=-O2 -I/home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/repo/src -y /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/repo/src --relative-includes -v /home/ttvga/ttvga/harness/cells/sky130_polyfill.v /home/ttvga/ttvga/harness/tb.cpp /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/repo/src/hvsync_generator.v /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/repo/src/project.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.145 MB sources in 570 modules, into 0.051 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 12.340 s (elab=0.020, cvt=0.013, bld=12.275); cpu 0.066 s on 1 threads; allocated 26.914 MB\n[exit 0]\n",
-  "sim_log_tail": "ode 640x480@60, 1.000 clk/px, 640x480 @ 59.524 fps\ntb: ok: 3571 frames (96 distinct, 0 uniform, 2 colours, 0.001% of pixels change per frame, 0.5% ever), 1501893611 clocks in 558.0s wall (2.69 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm -t 30 -c copy /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm -t 10 -c copy /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:22:56+00:00",
+  "build_log_tail": "a_square/repo/src/hvsync_generator.v /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/repo/src/project.v\nmake: Entering directory '/home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.145 MB sources in 570 modules, into 0.051 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 15.440 s (elab=0.020, cvt=0.010, bld=15.381); cpu 0.060 s on 1 threads; allocated 27.016 MB\n[exit 0]\n",
+  "sim_log_tail": ".001% of pixels change per frame, 0.5% ever), 1501893611 clocks in 408.4s wall (3.68 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm -t 30 -c copy /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.webm -t 10 -c copy /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttihp26a/tt_um_tobiasgreiser_move_vga_square/ttihp26a_tt_um_tobiasgreiser_move_vga_square_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch/ttihp26a_tt_um_tobiasgreiser_move_vga_square_trace.vgch.zst -> /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch (stem ttihp26a_tt_um_tobiasgreiser_move_vga_square, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch/ttihp26a_tt_um_tobiasgreiser_move_vga_square_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25000000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3003787222\nclocks: 1501893611\nblocks: 90\ntable_rebuilt: 0\nopen.project: ttihp26a/tt_um_tobiasgreiser_move_vga_square\nopen.override: ttihp26a/tt_um_tobiasgreiser_move_vga_square.json sha256:f9729759b087\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3571\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch/ttihp26a_tt_um_tobiasgreiser_move_vga_square_trace.vgch.zst --out /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch --name ttihp26a_tt_um_tobiasgreiser_move_vga_square --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch/ttihp26a_tt_um_tobiasgreiser_move_vga_square_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: cb4e7dec1b80c7c3e0333b25f9cfc8cb\nderive done: error None, tb_v1_check match, pngs 96 written, 96 linked, cpu 2.47 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttihp26a/tt_um_tobiasgreiser_move_vga_square/scratch/ /backups/ttvga-staging/ttihp26a_tt_um_tobiasgreiser_move_vga_square.new/\n",
+  "finished": "2026-11-28T17:46:35+00:00",
   "verdict": "barely-moving",
-  "reason": "0.001% of pixels change per frame, 0.47% ever (640x480@60, 640x480, 2 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "0.001% of pixels change per frame, 0.47% ever (640x480@60, 640x480, 2 colours)"
 }

@@ -2,16 +2,20 @@
   "id": "ttcad25a/tt_um_htfab_bouncy_capsule",
   "shuttle": "ttcad25a",
   "macro": "tt_um_htfab_bouncy_capsule",
-  "started": "2026-09-17T00:24:09+00:00",
+  "started": "2026-11-28T15:47:14+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": null,
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.2,
-    "build": 26.3,
-    "simulate": 5285.1,
-    "encode": 335.9
+    "fetch": 1.6,
+    "build": 41.2,
+    "simulate": 6321.7,
+    "derive": 107.1,
+    "encode": 704.9,
+    "publish": 4.2
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -19,10 +23,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "ttcad25a_tt_um_htfab_bouncy_capsule_trace.vgch.zst",
+    "sha256": "29b2f8b337b0cb214a3260e9cc73c334e51f1a0b07be309c1ab53e29d514a044",
+    "bytes": 272102154,
+    "blocks": 596,
+    "clocks": 1501893611,
+    "uo_out_xxh3_128": "988ed9fdb5cd3b540d5fb505acaaff54",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 3571,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 603,
+        "suggested_offset": [
+          0,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3571,
+      "distinct_frames": 3571,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "29b2f8b337b0cb214a3260e9cc73c334e51f1a0b07be309c1ab53e29d514a044",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 119.279,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25000000,
     "first_sync_clock": 392011,
+    "capture_after_clock": 1703936,
     "hsync_active_low": false,
     "vsync_active_low": false,
     "line_clocks": 800,
@@ -55,8 +119,8 @@
     "long_lines": 0,
     "clocks_simulated": 1501893611,
     "sim_seconds": 60.076,
-    "wall_seconds": 5285.0,
-    "clocks_per_wall_second": 284179,
+    "wall_seconds": 6321.7,
+    "clocks_per_wall_second": 237578,
     "ffmpeg_status": 0,
     "audio_driven": true,
     "audio_transitions": 1411428846,
@@ -70,7 +134,7 @@
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_10s.webm": {
       "bytes": 4387123,
-      "sha256": "c031224410cb8b036af68ec750ffd624eca670390faae04d5575629fe7a31719"
+      "sha256": "184fbf65c25da41e42b9cfcdbe7214980ddea4703bdd8de14aada22334b4fdbc"
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_30s.mp4": {
       "bytes": 10247974,
@@ -78,7 +142,7 @@
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_30s.webm": {
       "bytes": 12404005,
-      "sha256": "4fe08ee4eadbaa3ebdeebe5acb767fa2bb886567512765d263f51cb6688de39b"
+      "sha256": "9a9daaa721bb1f1830557d76223362cf42a0f47bc73c9b9cbd34f5de4ef4b1b9"
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4": {
       "bytes": 19712142,
@@ -86,7 +150,7 @@
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm": {
       "bytes": 24311285,
-      "sha256": "d29a04a0cdde0589db03e2b1d572d3e8a94474f9946b660ea7a5bb9c291cc8f3"
+      "sha256": "9d3239c33b772a2a05dd7c425c5aa32bfc38eedc3e7a65e70e7a2e79df826881"
     },
     "ttcad25a_tt_um_htfab_bouncy_capsule_contact.png": {
       "bytes": 728641,
@@ -101,14 +165,11 @@
       "sha256": "c299d910ffdb18ecd967c58ab9652babcab34d852bf6c221b6a7c3ed617e51a1"
     }
   },
-  "build_log_tail": "tion -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -x c++-header Vtop__pch.h -o Vtop__pch.h.slow.gch\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -include Vtop__pch.h.slow -c Vtop__ConstPool__0__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -include Vtop__pch.h.slow -c Vtop__ConstPool__1__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -include Vtop__pch.h.slow -c Vtop___024root__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -include Vtop__pch.h.slow -c Vtop___024root__0__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -include Vtop__pch.h.slow -c Vtop__Syms__Slow.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 4.514 MB sources in 582 modules, into 0.402 MB in 7 C++ files needing 0.000 MB\n- Verilator: Walltime 26.129 s (elab=0.112, cvt=0.499, bld=25.388); cpu 0.741 s on 1 threads; allocated 47.504 MB\n[exit 0]\n",
-  "sim_log_tail": ".000 clk/px, 640x480 @ 59.524 fps\ntb: ok: 3571 frames (3571 distinct, 0 uniform, 44 colours, 3.247% of pixels change per frame, 97.2% ever), 1501893611 clocks in 5285.0s wall (0.28 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -c:a aac -b:a 128k -ar 48000 -af highpass=f=20 -shortest -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:a libopus -b:a 128k -ar 48000 -af highpass=f=20 -shortest -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-17T01:58:18+00:00",
+  "build_log_tail": "d-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -include Vtop__pch.h.slow -c Vtop__ConstPool__0__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -include Vtop__pch.h.slow -c Vtop__ConstPool__1__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -include Vtop__pch.h.slow -c Vtop___024root__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -include Vtop__pch.h.slow -c Vtop___024root__0__Slow.cpp\ng++   -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -include Vtop__pch.h.slow -c Vtop__Syms__Slow.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 4.514 MB sources in 582 modules, into 0.402 MB in 7 C++ files needing 0.000 MB\n- Verilator: Walltime 40.994 s (elab=0.455, cvt=1.873, bld=38.429); cpu 2.412 s on 1 threads; allocated 47.633 MB\n[exit 0]\n",
+  "sim_log_tail": "s change per frame, 97.2% ever), 1501893611 clocks in 6321.7s wall (0.24 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -c:a aac -b:a 128k -ar 48000 -af highpass=f=20 -shortest -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.avi -f f32le -ar 192000 -ac 1 -i /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/out/capture.f32 -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:a libopus -b:a 128k -ar 48000 -af highpass=f=20 -shortest -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm -t 30 -c copy /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.webm -t 10 -c copy /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -vf select='not(mod(n\\,223))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/ttcad25a/tt_um_htfab_bouncy_capsule/ttcad25a_tt_um_htfab_bouncy_capsule_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch/ttcad25a_tt_um_htfab_bouncy_capsule_trace.vgch.zst -> /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch (stem ttcad25a_tt_um_htfab_bouncy_capsule, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch/ttcad25a_tt_um_htfab_bouncy_capsule_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25000000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3003787222\nclocks: 1501893611\nblocks: 596\ntable_rebuilt: 0\nopen.project: ttcad25a/tt_um_htfab_bouncy_capsule\nopen.override: none\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3571\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch/ttcad25a_tt_um_htfab_bouncy_capsule_trace.vgch.zst --out /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch --name ttcad25a_tt_um_htfab_bouncy_capsule --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch/ttcad25a_tt_um_htfab_bouncy_capsule_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: 988ed9fdb5cd3b540d5fb505acaaff54\nderive done: error None, tb_v1_check match, pngs 3571 written, 3571 linked, cpu 119.28 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/ttcad25a/tt_um_htfab_bouncy_capsule/scratch/ /backups/ttvga-staging/ttcad25a_tt_um_htfab_bouncy_capsule.new/\n",
+  "finished": "2026-11-28T17:46:55+00:00",
   "verdict": "ok",
-  "reason": "3571 distinct frames of 3571 (640x480@60, 640x480, 59.5 fps, 3.25% of pixels change per frame, 44 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "3571 distinct frames of 3571 (640x480@60, 640x480, 59.5 fps, 3.25% of pixels change per frame, 44 colours)"
 }

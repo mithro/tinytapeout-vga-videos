@@ -1,0 +1,42 @@
+id: ttsky25b/tt_um_lukasdragoste_vga_patterns
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25000000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3571
+distinct_frames: 10
+store: ttsky25b_tt_um_lukasdragoste_vga_patterns_tb-v1_frames.rgb6.zst
+store_length: 3072000
+store_xxh3_128: db05bb4fd41df3753325b59783e449c7
+distinct:
+e6b5f7e387a8aca653afd032c2683ccb
+66c9d2bfded6f45caad03b7fac3c0a66
+04fa795c59b01699b6f034bd4508db77
+0331ad1ffa9f3d030780b20a336ef42e
+74e96909f47b4e6c777a507a91e6eb18
+537a158f50bcab57e7d53be3f0655d89
+320e8be397e473f5e79b45133e0ec611
+22ad24e696ba7963540fe7d9d6a13718
+7fb22b1545b20faec85d552a77bdaaec
+015c5c8c33036eeaef4533ac9ab0de58
+runs:
+0 173 0 2073609 0
+173 1 1 74733609 0
+174 2 2 75153609 0
+176 1 3 75993609 0
+177 204 0 76413609 0
+381 1 4 162093609 0
+382 2 5 162513609 0
+384 1 6 163353609 0
+385 205 0 163773609 0
+590 1 7 249873609 0
+591 2 8 250293609 0
+593 1 9 251133609 0
+594 2977 0 251553609 0

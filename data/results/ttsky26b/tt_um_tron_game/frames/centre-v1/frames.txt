@@ -1,0 +1,51 @@
+id: ttsky26b/tt_um_tron_game
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 13
+store: ttsky26b_tt_um_tron_game_centre-v1_frames.rgb6.zst
+store_length: 3993600
+store_xxh3_128: a24c0bd4d288839827121c019a0fdda5
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: -1 -1
+colour_changes: 20197268
+colour_changes_off_grid: 0
+distinct:
+a6471da391f4b7c3a76240c315f1a39d
+cfd3163b2bb75257e87b3c91fba04673
+b581b433b46d447c67cc32887bd3db47
+7cc8b328f79471803282c4ca1a27c43e
+857688cbab946ce18e5e7d03d51cc694
+958bca640edafb28a137143b7c5b4548
+a378bcc2f5001bfa994738f2c8c8f8dc
+3f540dfd6317f21484febb4852cfc2b4
+0d4138390870497fc40358b5187a91cd
+671f43af0025fcbc1cd64c0892169508
+1642763c4faff447ba0796d1432181b5
+f319a93910ea85728fb2a9b50cf3838d
+618d7a548d395521c9f4a4a72b0dd8ff
+runs:
+0 3 0 2072666 0
+3 8 1 3332666 0
+11 8 2 6692666 0
+19 8 3 10052666 0
+27 8 4 13412666 0
+35 8 5 16772666 0
+43 8 6 20132666 0
+51 8 7 23492666 0
+59 8 8 26852666 0
+67 8 9 30212666 0
+75 8 10 33572666 0
+83 8 11 36932666 0
+91 3505 12 40292666 0

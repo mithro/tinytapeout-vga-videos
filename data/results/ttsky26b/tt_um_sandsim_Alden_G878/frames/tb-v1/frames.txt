@@ -1,0 +1,21 @@
+id: ttsky26b/tt_um_sandsim_Alden_G878
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 421051
+frames: 3587
+distinct_frames: 1
+store: ttsky26b_tt_um_sandsim_Alden_G878_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 2b2a999d4c24776d157aa40474f1d64e
+distinct:
+2b2a999d4c24776d157aa40474f1d64e
+runs:
+0 3587 0 2079599 0
