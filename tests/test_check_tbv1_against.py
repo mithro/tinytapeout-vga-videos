@@ -62,7 +62,7 @@ def repo(framesfile, tmp_path):
     git(r, "init", "-q")
     git(r, "config", "user.email", "t@example.com")
     git(r, "config", "user.name", "t")
-    for pid in ("tt05/a", "tt05/b", "testpatterns/c"):
+    for pid in ("tt05/a", "tt05/b", "tt09/c"):
         put(r, pid)
     git(r, "add", "-A")
     git(r, "commit", "-q", "-m", "base")
@@ -79,16 +79,9 @@ def test_all_identical(chk, repo, capsys):
     rc, out = run(chk, repo, capsys)
     assert rc == 0
     assert "base projects: 3" in out
-    for pid in ("tt05/a", "tt05/b", "testpatterns/c"):
+    for pid in ("tt05/a", "tt05/b", "tt09/c"):
         assert pid in out
     assert "hash lines differ (0)" in out
-
-
-def test_ignores_committed_working_tree_only_via_base(chk, repo, capsys):
-    """The base is read from git, so a changed working tree is compared, not the base itself."""
-    put(repo, "tt05/a", hashes=H)  # unchanged rewrite
-    rc, _ = run(chk, repo, capsys)
-    assert rc == 0
 
 
 def test_changed_hash_line(chk, repo, capsys):
@@ -187,7 +180,7 @@ def test_json_output(chk, repo, capsys, tmp_path):
     rc, _ = run(chk, repo, capsys, "--json", str(out))
     data = json.loads(out.read_text())
     assert rc == 1
-    assert data["identical"] == ["testpatterns/c", "tt05/a"]
+    assert data["identical"] == ["tt05/a", "tt09/c"]
     assert data["hash_differs"][0]["id"] == "tt05/b"
     assert data["hash_differs"][0]["frame"] == 1
     assert data["new_projects"][0]["id"] == "tt06/new"
@@ -234,3 +227,28 @@ def test_unreadable_names_the_base_side(chk, tmp_path, framesfile, capsys):
     rc, out = run(chk, r, capsys)
     assert rc == 1
     assert "tt05/a: base: FormatError" in out
+
+
+def test_longer_new_file(chk, repo, capsys):
+    put(repo, "tt05/a", hashes=H + ["cccccccccccccccc"])
+    rc, out = run(chk, repo, capsys)
+    assert rc == 1
+    assert "first differing frame 3" in out and "base <absent>" in out and "new cccccccccccccccc" in out
+
+
+def test_gap_against_hash(chk, repo, capsys):
+    put(repo, "tt05/a", hashes=[H[0], None, H[2]])
+    rc, out = run(chk, repo, capsys)
+    assert rc == 1
+    assert "first differing frame 1" in out and f"base {H[1]} new -" in out
+
+
+def test_base_read_from_git_not_working_tree(chk, repo, capsys):
+    """Committing the changed file after the base leaves the base side as it was."""
+    base = git(repo, "rev-parse", "HEAD")
+    put(repo, "tt05/a", hashes=[H[0], "bbbbbbbbbbbbbbbb", H[2]])
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "rerun")
+    rc = chk.main(["--base", base, "--repo", str(repo)])
+    out = capsys.readouterr().out
+    assert rc == 1 and "first differing frame 1" in out and f"base {H[1]} new bbbbbbbbbbbbbbbb" in out
