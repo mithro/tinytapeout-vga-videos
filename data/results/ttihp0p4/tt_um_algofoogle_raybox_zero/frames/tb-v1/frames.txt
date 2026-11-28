@@ -1,0 +1,33 @@
+id: ttihp0p4/tt_um_algofoogle_raybox_zero
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 7
+store: ttihp0p4_tt_um_algofoogle_raybox_zero_tb-v1_frames.rgb6.zst
+store_length: 2150400
+store_xxh3_128: 77ac61be22b985682fa7bbbbc8096480
+distinct:
+d87c214b3002bd6038973f174d791629
+413e4c902355bc1067da2654fde2a22f
+d9dd9afd5582def499dab1bd0b21cca2
+36afa33b0f2916d6c05c563768b08bfd
+161af2811ac441e876f8df51d620396d
+7d3e8b98318d2447bcf9136af76b4683
+b8935242812d23af8e6eb973d577a27d
+runs:
+0 176 0 2073610 0
+176 1 1 75993610 0
+177 1 2 76413610 0
+178 208 3 76833610 0
+386 1 4 164193610 0
+387 1 5 164613610 0
+388 3208 6 165033610 0

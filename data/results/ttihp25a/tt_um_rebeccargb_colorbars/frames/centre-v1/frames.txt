@@ -1,0 +1,27 @@
+id: ttihp25a/tt_um_rebeccargb_colorbars
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: ttihp25a_tt_um_rebeccargb_colorbars_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: ca1808f5380883b1d5ca519542563126
+window_offset: 0 0
+porches: 48 33
+outside: 1119
+suggested_offset: -1 -1
+colour_changes: 10331308
+colour_changes_off_grid: 0
+distinct:
+ca1808f5380883b1d5ca519542563126
+runs:
+0 3596 0 2072666 0
