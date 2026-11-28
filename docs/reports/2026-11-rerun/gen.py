@@ -2,7 +2,7 @@
 
 Run: uv run --no-project docs/reports/2026-11-rerun/gen.py [outside.json]
 
-The input is tmp/t23-outside.json of the main checkout (a list of records with
+The input defaults to outside.json next to this file (a list of records with
 id, outside, suggested_offset, frame_clocks, mode_frame_clocks). The table
 replaces the text between the two marker comments in the report.
 """
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 REPORT = Path(__file__).resolve().parent.parent / "2026-11-rerun.md"
-DEFAULT_IN = Path("/home/tim/github/TinyTapeout/tinytapeout-vga-videos/tmp/t23-outside.json")
+DEFAULT_IN = Path(__file__).resolve().parent / "outside.json"
 ARCHIVE = "https://data.wafer.space/big-storage/tinytapeout-vga-videos"
 START = "<!-- outside-table:start -->"
 END = "<!-- outside-table:end -->"
