@@ -336,7 +336,8 @@ The 8 of the 11 pilot projects whose centre-v1 `clocks_per_pixel` is 1, from pla
 ([measurements](reports/2026-11-pilot/measurements.md#step-3-tb-v1-against-centre-v1)) and the
 [window flags](reports/2026-11-pilot/measurements.md#sampler-window-flags). For every other traced
 project, the mode, both cpp values and both `window.exact` flags are in its committed `result.json`
-(`samplers`), from the plan Task 23 re-run. Whether tb-v1 equals centre-v1 needs the two
+(`samplers`), from the plan Task 23 re-run. The 13 with `sampler_status` `no-sync` or `bad-timing`
+have `window` null and mode `unknown` instead. Whether tb-v1 equals centre-v1 needs the two
 `frames.txt` files compared. The FPGA harness's mode is not in `result.json`.
 
 | project | mode | centre-v1 cpp | tb-v1 cpp | tb-v1 equal to centre-v1 | tb-v1 exact | centre-v1 exact | mode in the FPGA harness's table |
