@@ -1,13 +1,13 @@
 # Videos
 
-Generated 2026-09-17 03:57 UTC by `tt-vga index`. Do not edit by hand.
+Generated 2026-11-28 21:18 UTC by `tt-vga index`. Do not edit by hand.
 
 ## Statistics
 
 - Projects: 440, with video: 408
 - Footage: 25.9 GB holding 408 minutes
-- Simulated: 708 billion clock cycles in 104 hours of machine time
-- Speed: 2.6 million cycles per second (median), 10 minutes per project (median)
+- Simulated: 708 billion clock cycles in 115 hours of machine time
+- Speed: 2.5 million cycles per second (median), 10 minutes per project (median)
 - Motion: median 0.78% of pixels change per frame; 191 clips change more than 1%, 52 not at all
 - Modes: 640x480@60 (380), 640x480@75 (13), 800x600@60 (5), 800x600@56 (4)
 - Frame rates: 60 fps (373), 56 fps (9), 75 fps (5), 62 fps (4)
@@ -64,7 +64,7 @@ a + means the run made use of it -- buttons were pressed, or sound was captured.
 | `tt08/tt_um_vga_cbtest` | Generate VGA output for Color Blindness Test | static |  | 640x480 | 59.9 | 0% | 0% | 3 | 285 kB |
 | `tt08/tt_um_nyan` | nyan | ok | audio+ | 640x480 | 57.2 | 0.756% | 12.1% | 14 | 3 MB |
 | `tt08/tt_um_2048_vga_game` | 2048 sliding tile puzzle game (VGA) | ok |  | 640x480 | 59.9 | 0.0094% | 2.28% | 3 | 565 kB |
-| `tt08/tt_um_a1k0n_demo` | Demo by a1k0n | ok | audio+ | 640x480 | 60.0 | 39.5% | 99.6% | 58 | 89 MB |
+| `tt08/tt_um_a1k0n_demo` | Demo by a1k0n | ok | audio+ | 640x480 | 60.0 | 39.5% | 99.6% | 58 | 88 MB |
 | `tt08/tt_um_nvious_graphics` | nVious Graphics | ok |  | 640x480 | 59.9 | 0.637% | 49% | 9 | 5 MB |
 | `tt08/tt_um_bytex64_munch` | Munch | ok | audio+ | 640x480 | 59.9 | 5.05% | 99.6% | 22 | 66 MB |
 | `tt08/tt_um_cfib_demo` | cfib Demoscene Entry | ok | audio+ | 640x480 | 59.5 | 1.41% | 17.2% | 19 | 10 MB |
@@ -95,13 +95,13 @@ a + means the run made use of it -- buttons were pressed, or sound was captured.
 | `ttihp0p2/tt_um_a1k0n_nyancat` | VGA Nyan Cat | ok | audio+ | 640x480 | 59.9 | 47.6% | 96.1% | 26 | 36 MB |
 | `ttihp0p2/tt_um_rejunity_vga_logo` | VGA Tiny Logo (1 tile) | ok |  | 640x480 | 59.9 | 37.9% | 99.3% | 12 | 91 MB |
 | `ttihp0p2/tt_um_MichaelBell_canon` | TT08 Pachelbel's Canon demo | ok | audio+ | 800x600 | 56.2 | 6.68% | 99.9% | 64 | 14 MB |
-| `ttihp0p2/tt_um_a1k0n_demo` | Demo by a1k0n | ok | audio+ | 640x480 | 60.0 | 39.5% | 99.6% | 58 | 89 MB |
+| `ttihp0p2/tt_um_a1k0n_demo` | Demo by a1k0n | ok | audio+ | 640x480 | 60.0 | 39.5% | 99.6% | 58 | 88 MB |
 | `ttihp0p2/tt_um_rejunity_vga_test01` | VGA Drop (audio/visual demo) | ok | audio+ | 640x480 | 60.0 | 14.7% | 99.6% | 28 | 83 MB |
 | `ttihp0p2/tt_um_htfab_bouncy_capsule` | Bouncy Capsule | ok | audio+ | 640x480 | 59.5 | 3.25% | 97.2% | 44 | 20 MB |
 | `ttihp0p2/tt_um_vga_glyph_mode` | Glyph Mode | ok |  | 640x480 | 59.9 | 0.92% | 33.9% | 9 | 32 MB |
 | `ttihp0p2/tt_um_cfib_demo` | cfib Demoscene Entry | ok | audio+ | 640x480 | 59.5 | 1.41% | 17.2% | 19 | 10 MB |
 | `ttihp0p2/tt_um_favoritohjs_scroller` | VGA Scroller | ok |  | 640x480 | 59.5 | 95.9% | 99.5% | 8 | 26 MB |
-| `ttihp0p2/tt_um_algofoogle_tinyvga_fun_wrapper` | TTIHP TinyVGA FUN! | ok |  | 640x480 | 59.9 | 2.06% | 97.5% | 64 | 59 MB |
+| `ttihp0p2/tt_um_algofoogle_tinyvga_fun_wrapper` | TTIHP TinyVGA FUN! | ok |  | 640x480 | 59.9 | 2.06% | 97.5% | 64 | 58 MB |
 | `ttihp0p2/tt_um_toivoh_retro_console` | Retro Console | blank |  | 640x480 | 59.9 | 0% | 0% | 1 | 223 kB |
 | `ttihp0p2/tt_um_2048_vga_game` | 2048 sliding tile puzzle game (VGA) | ok |  | 640x480 | 59.9 | 0.0094% | 2.28% | 3 | 565 kB |
 | `ttihp0p2/tt_um_MichaelBell_mandelbrot` | VGA Mandelbrot | ok |  | 640x480 | 55.9 | 28.1% | 97.6% | 17 | 49 MB |
