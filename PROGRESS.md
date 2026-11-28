@@ -5,6 +5,27 @@ whenever something non-obvious is learned. This file is the resume point
 if work stops for lack of credits or tokens: read it, then `docs/status.md`,
 then the newest `data/results/` entries.
 
+## 2026-11-28: the raw-traces re-run, checked and published (plan Task 23)
+
+[Plan Task 23](docs/superpowers/plans/2026-11-26-raw-traces-pipeline.md#task-23-the-full-re-run-the-check-publishing-rollout-step-4) is done. The report is [docs/reports/2026-11-rerun.md](docs/reports/2026-11-rerun.md); this entry only records where things stand.
+
+What ran:
+- The tb-v1 re-run of all 450 selected projects (the 408 with frames, the result-only ones and the 10 `testpatterns` projects) ran on 2026-11-28 from 11:57 to 21:14 UTC, 9.3 h, with `--jobs 24` and `--timeout 10800`. 19 ended in an error, at the same stage as in the committed results. [`tt-vga collect`](ttvga/remote.py) collected 440 results.
+- Step 4: the tb-v1 hashes are identical for all 408 projects against [`d3b7d11`](https://github.com/mithro/tinytapeout-vga-videos/commit/d3b7d11), with no header differences ([`check.log`](docs/reports/2026-11-rerun/check.log), by [`scripts/check_tbv1_against.py`](scripts/check_tbv1_against.py)). 13 projects are new, each with a header-only tb-v1 file (`no-sync` or `bad-timing`, 0 frames).
+- Step 5: 275 projects have a centre-v1 `outside` above 0; they are listed with their suggested offsets in the report. No override was set.
+- The results merged at [`fd6b16f`](https://github.com/mithro/tinytapeout-vga-videos/commit/fd6b16f), which is the pin in [docs/consumers.md](docs/consumers.md) ([`b6b60df`](https://github.com/mithro/tinytapeout-vga-videos/commit/b6b60df)).
+
+Published:
+- `tt-vga verify --host big` printed `VERIFIED: yes`, with 421 of 421 frames projects without a problem. `tt-vga verify --server-stale` found 0 stale files.
+- The index carries 357 links to the FPGA bitstreams, merged at [`bd6a40c`](https://github.com/mithro/tinytapeout-vga-videos/commit/bd6a40c).
+- The upload listing takes 173 to 180 s per run for 1,157,644 files, under the 240 s threshold of Ruling BO. One run in the log took 1596 s and the next took 152 s; the cause is not recorded (the listing log is local and not committed).
+
+The clips changed on re-encode although the frames did not. The cause was libx264: with VBV and more than one thread it gives a different file each time from the same input. [PR 2](https://github.com/mithro/tinytapeout-vga-videos/pull/2) ([`8bc2c4f`](https://github.com/mithro/tinytapeout-vga-videos/commit/8bc2c4f)) fixed it with `-threads 1` and bitexact muxing; the evidence is in [mp4-encoder.md](docs/reports/2026-11-rerun/mp4-encoder.md) and the settings in [docs/video-format.md](docs/video-format.md). That change alters the harness key, so the next `--redo-unless-harness` run re-simulates all 408 projects (about 129 job-hours); see "What it does to the harness key" in [docs/video-format.md](docs/video-format.md#what-it-does-to-the-harness-key).
+
+Open:
+- centre-v2 (the corrected sampler for [vgacap issue 100](https://github.com/mithro/vgacap/issues/100)) is pending owner review.
+- The table of projects that agree frame for frame is still to fill in ([docs/consumers.md](docs/consumers.md), "To fill in later").
+
 ## 2026-11-27: the FNV files moved to frames/tb-v1 (plan Task 17)
 
 The 408 `data/results/<s>/<m>/frame_hashes.txt` files are now
