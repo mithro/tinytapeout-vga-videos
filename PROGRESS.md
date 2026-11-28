@@ -18,7 +18,7 @@ What ran:
 Published:
 - `tt-vga verify --host big` printed `VERIFIED: yes`, with 421 of 421 frames projects without a problem. `tt-vga verify --server-stale` found 0 stale files.
 - The index carries 357 links to the FPGA bitstreams, merged at [`bd6a40c`](https://github.com/mithro/tinytapeout-vga-videos/commit/bd6a40c).
-- The upload listing takes 173 to 180 s per run for 1,157,644 files, under the 240 s threshold of Ruling BO. One run in the log took 1596 s and the next took 152 s; the cause is not recorded (the listing log is local and not committed).
+- The upload listing takes 173 to 180 s per run for 1,157,644 files, under the 240 s threshold of Ruling BO. The one run that took 1596 s (the next took 152 s) carried the Step 7 mirror's 3,672 clip files (25.9 GB): the tool's duration spans the transfer as well as the listing, and `rsync.log` shows the new `tt07/tt_um_rejunity_vga` 60 s mp4 transferred at 08:26:36 in that run (the listing log is local and not committed).
 
 The clips changed on re-encode although the frames did not. The cause was libx264: with VBV and more than one thread it gives a different file each time from the same input. [PR 2](https://github.com/mithro/tinytapeout-vga-videos/pull/2) ([`8bc2c4f`](https://github.com/mithro/tinytapeout-vga-videos/commit/8bc2c4f)) fixed it with `-threads 1` and bitexact muxing; the evidence is in [mp4-encoder.md](docs/reports/2026-11-rerun/mp4-encoder.md) and the settings in [docs/video-format.md](docs/video-format.md). That change alters the harness key, so the next `--redo-unless-harness` run re-simulates all 408 projects (about 129 job-hours); see "What it does to the harness key" in [docs/video-format.md](docs/video-format.md#what-it-does-to-the-harness-key).
 
