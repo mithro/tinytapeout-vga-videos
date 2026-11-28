@@ -269,7 +269,8 @@ def test_every_container_written_is_bitexact(tmp_path, monkeypatch):
     output, in front of the file it writes."""
     calls = _transcode_calls(tmp_path, monkeypatch, audio=False)
     written = [c for c in calls if c[-1].endswith((".mp4", ".webm"))]
-    assert len(written) == 2 * len(LENGTHS) + 1       # 60 s mp4 and webm, 4 cuts, the rewritten webm
+    cuts = len(LENGTHS) - 1
+    assert len(written) == (2 + 2 * cuts) + (1 + cuts)   # transcode, then rewrite_webm
     for cmd in written:
         assert cmd[cmd.index("-fflags") + 1] == "+bitexact", cmd
         assert cmd[cmd.index("-flags") + 1] == "+bitexact", cmd

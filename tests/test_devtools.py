@@ -52,5 +52,6 @@ def test_ffmpeg_sink_is_executable_and_silent():
 def test_pytest_basetemp_is_in_tmp():
     opts = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["pytest"]["ini_options"]
     assert "--basetemp=tmp/pytest" in opts["addopts"]
-    assert "-m 'not sim'" in opts["addopts"]
+    assert "-m 'not sim and not slow'" in opts["addopts"]
     assert any(m.startswith("sim:") for m in opts["markers"])
+    assert any(m.startswith("slow:") for m in opts["markers"])
