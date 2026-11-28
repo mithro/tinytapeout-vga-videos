@@ -17,7 +17,8 @@ filtered out of the report.
 
 Exit 0 only if every base project has identical hash lines and a correct check and state; else 1.
 "Identical" is about the hash lines alone; a wrong check or state is listed apart and still fails.
-Header differences and new projects are reported but do not change the exit code.
+A header difference also makes the exit code 1: none is expected after Task 17. New projects are listed
+and do not change the exit code.
 """
 
 from __future__ import annotations
@@ -146,8 +147,8 @@ def compare(repo: Path, base: str, results: Path) -> dict:
                 rep["identical"].append(pid)
         for pid in sorted(set(work_ids) - set(base_ids)):
             rep["new_projects"].append({"id": pid, "check": check_result(results / pid / "result.json") or "ok"})
-    bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"]
-    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0  # check_wrong is in bad
+    bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"] or rep["header_diffs"]
+    rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0  
     return rep
 
 
@@ -191,8 +192,17 @@ def render(rep: dict) -> str:
     for k in others:
         L.append(f"  {k} ({len(hd[k])})")
         L.extend(f"    {d['id']}: base {d['base']!r} new {d['new']!r}" for d in hd[k])
-    L += ["", "RESULT: " + ("all base projects identical, check and state correct" if rep["ok"]
-                            else "FAIL: not every base project is identical with check and state correct")]
+    reasons = [f"{label} {len(rep[key])}" for key, label in (
+        ("hash_differs", "hash lines differ"), ("missing", "new file missing"), ("unreadable", "unreadable"),
+        ("check_wrong", "check or state wrong")) if rep[key]]
+    if hd:
+        nother = sum(len(hd[k]) for k in others)
+        reasons.append(f"header differences: status {len(hd.get('status', []))}, "
+                       f"sampler_status {len(hd.get('sampler_status', []))}, other {nother}")
+    if rep["base_projects"] == 0:
+        reasons.append("no base projects")
+    L += ["", "RESULT: " + ("all base projects identical, check and state correct, no header differences"
+                            if rep["ok"] else "FAIL: " + "; ".join(reasons))]
     return "\n".join(L) + "\n"
 
 
