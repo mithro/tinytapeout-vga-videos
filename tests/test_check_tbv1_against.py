@@ -198,3 +198,17 @@ def test_wrong_check_still_lists_identical_hashes(chk, repo, capsys):
     rc, out = run(chk, repo, capsys)
     assert rc == 1
     assert "hash lines identical (3)" in out
+
+
+def test_new_project_with_wrong_check_fails(chk, repo, capsys):
+    put(repo, "tt06/new", result={**GOOD, "tb_v1_check": "not-run"})
+    rc, out = run(chk, repo, capsys)
+    assert rc == 1
+    assert "tt06/new" in out and "not-run" in out
+    assert "new projects with check or state wrong 1" in out.split("RESULT:")[1]
+
+
+def test_new_project_with_wrong_state_fails(chk, repo, capsys):
+    put(repo, "tt06/new", result={**GOOD, "tb_v1": {"state": "stale"}})
+    rc, _ = run(chk, repo, capsys)
+    assert rc == 1

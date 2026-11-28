@@ -17,8 +17,8 @@ filtered out of the report.
 
 Exit 0 only if every base project has identical hash lines and a correct check and state; else 1.
 "Identical" is about the hash lines alone; a wrong check or state is listed apart and still fails.
-A header difference also makes the exit code 1: none is expected after Task 17. New projects are listed
-and do not change the exit code.
+A header difference also makes the exit code 1: none is expected after Task 17. A new project is listed
+and fails the run only if its check or state is wrong.
 """
 
 from __future__ import annotations
@@ -147,7 +147,8 @@ def compare(repo: Path, base: str, results: Path) -> dict:
                 rep["identical"].append(pid)
         for pid in sorted(set(work_ids) - set(base_ids)):
             rep["new_projects"].append({"id": pid, "check": check_result(results / pid / "result.json") or "ok"})
-    bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"] or rep["header_diffs"]
+    bad = rep["hash_differs"] or rep["missing"] or rep["unreadable"] or rep["check_wrong"] or rep["header_diffs"] \
+        or any(d["check"] != "ok" for d in rep["new_projects"])
     rep["ok"] = not bad and len(rep["identical"]) == len(base_ids) and len(base_ids) > 0  
     return rep
 
@@ -195,6 +196,9 @@ def render(rep: dict) -> str:
     reasons = [f"{label} {len(rep[key])}" for key, label in (
         ("hash_differs", "hash lines differ"), ("missing", "new file missing"), ("unreadable", "unreadable"),
         ("check_wrong", "check or state wrong")) if rep[key]]
+    new_bad = [d for d in rep["new_projects"] if d["check"] != "ok"]
+    if new_bad:
+        reasons.append(f"new projects with check or state wrong {len(new_bad)}")
     if hd:
         nother = sum(len(hd[k]) for k in others)
         reasons.append(f"header differences: status {len(hd.get('status', []))}, "
