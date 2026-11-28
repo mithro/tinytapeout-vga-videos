@@ -115,7 +115,7 @@ The mirror also leaves out the FPGA bitstreams (`<id>-<sha12>.bin`) and
 ### The publishing sequence
 
 The index links each project to its bitstream only if it is told which projects
-have one in the archive. The sequence that does this (plan Task 23, Step 7):
+have one in the archive. The sequence that does this ([plan Task 23](superpowers/plans/2026-11-26-raw-traces-pipeline.md), Step 7):
 
 ```
 tt-vga mirror --host big --as-user <user> --dest <archive> --fpga-ids-out tmp/fpga-ids.txt
