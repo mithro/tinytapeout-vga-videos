@@ -274,4 +274,5 @@ def test_every_container_written_is_bitexact(tmp_path, monkeypatch):
     for cmd in written:
         assert cmd[cmd.index("-fflags") + 1] == "+bitexact", cmd
         assert cmd[cmd.index("-flags") + 1] == "+bitexact", cmd
-        assert cmd.index("-fflags") > cmd.index("-i"), cmd
+        last_input = len(cmd) - 1 - cmd[::-1].index("-i")
+        assert cmd.index("-fflags") > last_input, cmd
