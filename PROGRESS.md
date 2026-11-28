@@ -25,7 +25,6 @@ The clips changed on re-encode although the frames did not. There were two cause
 Open:
 - centre-v2 (the corrected sampler for [vgacap issue 100](https://github.com/mithro/vgacap/issues/100)) is pending owner review.
 - The table of projects that agree frame for frame is still to fill in ([docs/consumers.md](docs/consumers.md), "To fill in later").
-- [docs/publishing.md](docs/publishing.md) still tells readers to run `tt-vga index --upload` before mirroring, which publishes an index without the FPGA links. A follow-up PR documents the Step 7 sequence (mirror with `--fpga-ids-out`, index with `--fpga-ids --upload`, mirror again).
 
 ## 2026-11-27: the FNV files moved to frames/tb-v1 (plan Task 17)
 
