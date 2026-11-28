@@ -225,3 +225,52 @@ def test_every_ffmpeg_call_caps_its_cpu_count(tmp_path, monkeypatch):
     for cmd in calls:
         assert cmd[0] == "ffmpeg"
         assert cmd[cmd.index("-cpucount") + 1] == "2", cmd
+
+
+def _transcode_calls(tmp_path, monkeypatch, audio: bool):
+    """Run transcode and rewrite_webm with ffmpeg stubbed, and hand back every command."""
+    import encode
+
+    calls: list[list[str]] = []
+
+    def fake_run(cmd, log, cwd=None, timeout=None, env=None, grace=0.0):
+        calls.append(cmd)
+        Path(cmd[-1]).write_bytes(b"x")
+        return 0
+
+    monkeypatch.setattr(encode, "run", fake_run)
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "capture.avi").write_bytes(b"avi")
+    if audio:
+        (work / encode.AUDIO_RAW).write_bytes(b"\0" * 4096)
+    videos = tmp_path / "videos"
+    videos.mkdir()
+    assert encode.transcode(work / "capture.avi", videos, "s", tmp_path / "log", "ffmpeg") is None
+    assert encode.rewrite_webm(videos, "s", tmp_path / "log", "ffmpeg") is None
+    return calls
+
+
+def test_x264_runs_on_one_thread(tmp_path, monkeypatch):
+    """With VBV on, x264 sets a frame's bit budget partly from estimates for frames other
+    threads are still encoding, so more than one thread gives different bytes on every run
+    (Task 23). One thread gives the same bytes every time."""
+    calls = _transcode_calls(tmp_path, monkeypatch, audio=True)
+    mp4 = next(c for c in calls if c[-1].endswith("_60s.mp4"))
+    assert "libx264" in mp4 and "-maxrate" in mp4
+    assert mp4[mp4.index("-threads") + 1] == "1"
+    # The option has to sit with the output, or it would only limit the decoder.
+    assert mp4.index("-threads") > mp4.index("libx264")
+
+
+def test_every_container_written_is_bitexact(tmp_path, monkeypatch):
+    """The muxers pick random IDs (the Matroska TrackUID) and stamp version strings unless told
+    not to, so every command that writes an mp4 or webm, encode or stream copy, asks for bitexact
+    output, in front of the file it writes."""
+    calls = _transcode_calls(tmp_path, monkeypatch, audio=False)
+    written = [c for c in calls if c[-1].endswith((".mp4", ".webm"))]
+    assert len(written) == 2 * len(LENGTHS) + 1       # 60 s mp4 and webm, 4 cuts, the rewritten webm
+    for cmd in written:
+        assert cmd[cmd.index("-fflags") + 1] == "+bitexact", cmd
+        assert cmd[cmd.index("-flags") + 1] == "+bitexact", cmd
+        assert cmd.index("-fflags") > cmd.index("-i"), cmd

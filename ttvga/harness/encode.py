@@ -106,6 +106,19 @@ AUDIO_WEBM = ["-c:a", "libopus", "-b:a", "128k", "-ar", AUDIO_OUT_RATE]
 FFMPEG_CPUS = 2
 QUIET = ["-hide_banner", "-loglevel", "error", "-y", "-cpucount", str(FFMPEG_CPUS)]
 
+# The same input must give the same bytes, so a re-encode can be compared by sha256.
+# Two things stood in the way (Task 23, tmp/t23-mp4cmp/report.md):
+#  - libx264 with VBV (MAX_BITRATE/BUFSIZE) and more than one thread sets each frame's bit
+#    budget partly from estimates for frames other threads are still encoding, so the stream
+#    depends on thread timing and differs on every run. One thread gives the same bytes every
+#    time. The cost is encode time (about 4 minutes for a 60 s clip), paid once per project.
+#  - the muxers write values that differ per run: Matroska picks a random TrackUID and
+#    SegmentUID, and both muxers write the libavformat version and (via the encoders) the
+#    x264 settings string. `bitexact` turns all of that off. It goes in front of the output
+#    file, because that is where it applies to the muxer and the encoders.
+X264_THREADS = ["-threads", "1"]
+BITEXACT = ["-fflags", "+bitexact", "-flags", "+bitexact"]
+
 
 def run(cmd: list[str], log: Path, cwd: Path | None = None, timeout: float | None = None,
         env: dict[str, str] | None = None, grace: float = 0.0) -> int:
@@ -215,8 +228,8 @@ def transcode(src: Path, videos: Path, stem: str, log: Path, ffmpeg: str,
     mp4 = videos / f"{stem}_{full}s.mp4"
     if run([ffmpeg, *QUIET, "-i", str(src), *audio, "-vf", UPSCALE,
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-maxrate", MAX_BITRATE, "-bufsize", BUFSIZE, *audio_opts,
-            "-force_key_frames", cuts, "-movflags", "+faststart", str(mp4)], log, timeout=3600) != 0:
+            "-maxrate", MAX_BITRATE, "-bufsize", BUFSIZE, *X264_THREADS, *audio_opts,
+            "-force_key_frames", cuts, "-movflags", "+faststart", *BITEXACT, str(mp4)], log, timeout=3600) != 0:
         return "ffmpeg h264 failed"
 
     if (err := encode_webm(src, videos / f"{stem}_{full}s.webm", log, ffmpeg, cuts,
@@ -227,7 +240,7 @@ def transcode(src: Path, videos: Path, stem: str, log: Path, ffmpeg: str,
         for ext, extra in (("mp4", ["-movflags", "+faststart"]), ("webm", [])):
             source = videos / f"{stem}_{full}s.{ext}"
             if run([ffmpeg, *QUIET, "-i", str(source), "-t", str(secs), "-c", "copy",
-                    *extra, str(videos / f"{stem}_{secs}s.{ext}")], log, timeout=600) != 0:
+                    *extra, *BITEXACT, str(videos / f"{stem}_{secs}s.{ext}")], log, timeout=600) != 0:
                 return f"ffmpeg cut {secs}s {ext} failed"
 
     missing = [n for n in clip_names(stem) if not (videos / n).exists()]
@@ -259,7 +272,7 @@ def encode_webm(src: Path, dest: Path, log: Path, ffmpeg: str, cuts: str,
             "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", MAX_BITRATE, "-pix_fmt", "yuv420p",
             *WEBM_COLOUR_FLAGS, *audio_opts,
             "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-threads", "4",
-            "-tile-columns", "2", "-force_key_frames", cuts, str(dest)], log, timeout=7200) != 0:
+            "-tile-columns", "2", "-force_key_frames", cuts, *BITEXACT, str(dest)], log, timeout=7200) != 0:
         return "ffmpeg vp9 failed"
     return None
 
@@ -280,7 +293,7 @@ def rewrite_webm(videos: Path, stem: str, log: Path, ffmpeg: str) -> str | None:
         return err
     for secs in LENGTHS[1:]:
         if run([ffmpeg, *QUIET, "-i", str(videos / f"{stem}_{full}s.webm"), "-t", str(secs),
-                "-c", "copy", str(videos / f"{stem}_{secs}s.webm")], log, timeout=600) != 0:
+                "-c", "copy", *BITEXACT, str(videos / f"{stem}_{secs}s.webm")], log, timeout=600) != 0:
             return f"ffmpeg cut {secs}s webm failed"
     return None
 
