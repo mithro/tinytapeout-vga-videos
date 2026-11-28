@@ -1,0 +1,9 @@
+start 2026-11-28T21:26:27Z
+novbv: a8da7a0d08663121 a8da7a0d08663121  21:26:54Z
+vbv_t1: 73843eb77bcc04bf 73843eb77bcc04bf  21:30:59Z
+vbv_t2: 91c7b5e9493c5aed bb1c4a0a17d291dc  21:33:10Z
+vbv_sliced: 3072ce1b3b63295f c9f7efa0df88e249  21:34:39Z
+run1 first framemd5 diff vs run1: 3600 frames, 0 differ, first none
+run2 first framemd5 diff vs run1: 3600 frames, 3587 differ, first 14
+run3 first framemd5 diff vs run1: 3600 frames, 3567 differ, first 34
+done 2026-11-28T21:34:39Z

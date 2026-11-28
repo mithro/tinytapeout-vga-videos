@@ -1,0 +1,121 @@
+=================== tt05/tt_um_dinogame
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha 80cf5b44dc6d2a46 recorded@d3b7d11 80cf5b44dc6d2a46
+new sha 80cf5b44dc6d2a46 recorded-now     80cf5b44dc6d2a46
+mp4 bytes old 57968 new 57968; differing bytes: 0
+mp4 decoded frames 600 differing 0 first differing frame (1-based) none
+mp4 frame lines old 600 new 600
+curl webm rc=0
+ssh webm rc=0
+old sha c614ab69bee6ea8a recorded@d3b7d11 c614ab69bee6ea8a
+new sha 96c30867a29ccc5f recorded-now     96c30867a29ccc5f
+webm bytes old 95435 new 95435; differing bytes: 16
+webm decoded frames 598 differing 0 first differing frame (1-based) none
+webm frame lines old 598 new 598
+PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+shift(old k+1 vs new k): PSNR y:88.703727 u:inf v:inf average:90.464640 min:62.732267 max:inf
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-16T23:33:03+00:00",79.6] new: ["2026-11-28T12:07:00+00:00",178.1]
+=================== tt08/tt_um_a1k0n_nyancat
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha 00f5f39d1c113617 recorded@d3b7d11 00f5f39d1c113617
+new sha 00f5f39d1c113617 recorded-now     00f5f39d1c113617
+mp4 bytes old 6736300 new 6736300; differing bytes: 0
+mp4 decoded frames 1071 differing 0 first differing frame (1-based) none
+mp4 frame lines old 1071 new 1071
+curl webm rc=0
+ssh webm rc=0
+old sha 4494046e02891803 recorded@d3b7d11 4494046e02891803
+new sha 96a575b2b2d7d208 recorded-now     96a575b2b2d7d208
+webm bytes old 5719857 new 5719857; differing bytes: 32
+webm decoded frames 1101 differing 0 first differing frame (1-based) none
+webm frame lines old 1101 new 1101
+PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+shift(old k+1 vs new k): PSNR y:16.061267 u:22.410391 v:20.235704 average:17.201796 min:15.685443 max:inf
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-16T23:36:53+00:00",316.4] new: ["2026-11-28T12:29:18+00:00",607.3]
+=================== ttgf0p2/tt_um_kbeckmann_flame
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha 4274070d050f9d0e recorded@d3b7d11 4274070d050f9d0e
+new sha 8ea5b4a9d6520d3d recorded-now     8ea5b4a9d6520d3d
+cmp: EOF on <REPO>/tmp/t23-mp4cmp/sample/ttgf0p2/tt_um_kbeckmann_flame/new_10s.mp4 after byte 16257351
+mp4 bytes old 16286441 new 16257351; differing bytes: 15562700
+mp4 decoded frames 1067 differing 593 first differing frame (1-based) 10
+mp4 frame lines old 1067 new 1067
+curl webm rc=0
+ssh webm rc=0
+old sha 3a8b394070ca7919 recorded@d3b7d11 3a8b394070ca7919
+new sha ac10e665598925a5 recorded-now     ac10e665598925a5
+webm bytes old 13908522 new 13908522; differing bytes: 32
+webm decoded frames 1097 differing 0 first differing frame (1-based) none
+webm frame lines old 1097 new 1097
+PSNR y:39.511586 u:37.480459 v:37.925335 average:38.819121 min:35.958286 max:inf
+shift(old k+1 vs new k): PSNR y:27.758276 u:28.347637 v:28.584576 average:27.981160 min:22.629076 max:40.980904
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-17T01:24:08+00:00",414.2] new: ["2026-11-28T17:57:29+00:00",853.7]
+=================== ttihp25a/tt_um_10_vga_crossyroad
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha e83b6a002332f063 recorded@d3b7d11 e83b6a002332f063
+new sha e83b6a002332f063 recorded-now     e83b6a002332f063
+mp4 bytes old 223427 new 223427; differing bytes: 0
+mp4 decoded frames 598 differing 0 first differing frame (1-based) none
+mp4 frame lines old 598 new 598
+curl webm rc=0
+ssh webm rc=0
+old sha ae1c4d4ad9ffb35b recorded@d3b7d11 ae1c4d4ad9ffb35b
+new sha c5b3debed0cbe93f recorded-now     c5b3debed0cbe93f
+webm bytes old 306355 new 306355; differing bytes: 16
+webm decoded frames 596 differing 0 first differing frame (1-based) none
+webm frame lines old 596 new 596
+PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+shift(old k+1 vs new k): PSNR y:34.215662 u:22.947280 v:24.209344 average:27.618665 min:21.526491 max:inf
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-17T00:13:19+00:00",95.5] new: ["2026-11-28T15:01:57+00:00",548.2]
+=================== ttsky26a/tt_um_5482582_cat_vga
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha 65f02609b85a6a71 recorded@d3b7d11 65f02609b85a6a71
+new sha 65f02609b85a6a71 recorded-now     65f02609b85a6a71
+mp4 bytes old 114010 new 114010; differing bytes: 0
+mp4 decoded frames 602 differing 0 first differing frame (1-based) none
+mp4 frame lines old 602 new 602
+curl webm rc=0
+ssh webm rc=0
+old sha 9533390f3f090cca recorded@d3b7d11 9533390f3f090cca
+new sha 54025acaf979c880 recorded-now     54025acaf979c880
+webm bytes old 565139 new 565139; differing bytes: 16
+webm decoded frames 600 differing 0 first differing frame (1-based) none
+webm frame lines old 600 new 600
+PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+shift(old k+1 vs new k): PSNR y:23.292768 u:inf v:inf average:25.053680 min:21.578417 max:inf
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-17T02:04:06+00:00",129.3] new: ["2026-11-28T18:56:41+00:00",183.4]
+=================== ttsky25b/tt_um_bouncing_squares
+curl mp4 rc=0
+ssh mp4 rc=0
+old sha fb170d353e6ec062 recorded@d3b7d11 fb170d353e6ec062
+new sha fb170d353e6ec062 recorded-now     fb170d353e6ec062
+mp4 bytes old 336556 new 336556; differing bytes: 0
+mp4 decoded frames 602 differing 0 first differing frame (1-based) none
+mp4 frame lines old 602 new 602
+curl webm rc=0
+ssh webm rc=0
+old sha 2df375536adbd3b3 recorded@d3b7d11 2df375536adbd3b3
+new sha 8ec9f1533eb77703 recorded-now     8ec9f1533eb77703
+webm bytes old 375960 new 375960; differing bytes: 16
+webm decoded frames 600 differing 0 first differing frame (1-based) none
+webm frame lines old 600 new 600
+PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+shift(old k+1 vs new k): PSNR y:19.176187 u:21.801247 v:24.057939 average:20.081219 min:12.441309 max:inf
+new x264 threads=30 lookahead_threads=5
+old x264 threads=30 lookahead_threads=5
+old tb mtime/encode: ["2026-09-17T01:15:34+00:00",108.6] new: ["2026-11-28T17:35:58+00:00",235.2]

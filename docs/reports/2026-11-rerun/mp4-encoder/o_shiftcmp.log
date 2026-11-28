@@ -1,0 +1,3 @@
+frame 602 old[k-1] beats old[k]: 43.05 > 37.7
+frames 602 frames where a +-1 shift aligns better than 0: 1
+smallest margin (offset0 - offset-1) over differing frames: 0 at frame 602
