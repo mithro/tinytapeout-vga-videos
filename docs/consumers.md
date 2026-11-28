@@ -36,12 +36,13 @@ The pin in [`ttvga/tools.toml`](../ttvga/tools.toml) is vgacap `main` at [da9ea9
 The re-run of all projects with traces (Task 23 of the [pipeline plan](superpowers/plans/2026-11-26-raw-traces-pipeline.md)) ran on 2026-11-28. Its report is [2026-11-rerun.md](reports/2026-11-rerun.md).
 
 - The archive's `frames/` subtree is published: traces, stores, hash files, PNGs and pages.
-- All 440 committed `result.json` files have `tb_v1_check` and `published`. The 421 with a trace
-  also have `trace` and `samplers`.
+- All 440 committed `result.json` files have `tb_v1_check` and `published`. 421 have a non-null
+  `trace` and `samplers`. The other 19 have them set to null.
+- `tb_v1.state` is `current` in 421 and `none` in 19. None is `stale`.
 - 842 `frames.txt` files are committed, two per traced project (`centre-v1` and `tb-v1`).
 - The FNV files moved from `data/results/<s>/<m>/frame_hashes.txt` to the tb-v1 path below in
   commit `e112cdb` (plan Task 17). The hash lines did not change, and neither did `hash_offset_basis`.
-  Each converted `result.json` has `tb_v1` with state `stale` and `trace_sha` null.
+  Until the re-run, each converted `result.json` had `tb_v1` with state `stale` and `trace_sha` null.
 
 ## What to read, in git
 
@@ -334,7 +335,9 @@ neither of those, so a design that reads its own `uio` outputs back, or has such
 The 8 of the 11 pilot projects whose centre-v1 `clocks_per_pixel` is 1, from plan Task 21 Step 3
 ([measurements](reports/2026-11-pilot/measurements.md#step-3-tb-v1-against-centre-v1)) and the
 [window flags](reports/2026-11-pilot/measurements.md#sampler-window-flags). For every other traced
-project the same values are in its committed `result.json` (`samplers`), from the plan Task 23 re-run.
+project, the mode, both cpp values and both `window.exact` flags are in its committed `result.json`
+(`samplers`), from the plan Task 23 re-run. Whether tb-v1 equals centre-v1 needs the two
+`frames.txt` files compared. The FPGA harness's mode is not in `result.json`.
 
 | project | mode | centre-v1 cpp | tb-v1 cpp | tb-v1 equal to centre-v1 | tb-v1 exact | centre-v1 exact | mode in the FPGA harness's table |
 |---|---|---:|---:|---|---|---|---|
