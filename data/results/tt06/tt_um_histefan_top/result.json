@@ -2,18 +2,22 @@
   "id": "tt06/tt_um_histefan_top",
   "shuttle": "tt06",
   "macro": "tt_um_histefan_top",
-  "started": "2026-09-16T23:24:13+00:00",
+  "started": "2026-11-28T11:57:17+00:00",
   "host": "big-storage",
+  "harness": "59f0c3ec757cf23f",
+  "test_hooks": false,
   "override": {
     "inputs": "tt_um_histefan_top.inputs"
   },
-  "stage": "encode",
+  "stage": "publish",
   "error": null,
   "timings": {
-    "fetch": 1.5,
-    "build": 11.3,
-    "simulate": 609.1,
-    "encode": 86.6
+    "fetch": 1.6,
+    "build": 12.9,
+    "simulate": 498.3,
+    "derive": 3.4,
+    "encode": 165.2,
+    "publish": 0.1
   },
   "tools": {
     "verilator": "Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)",
@@ -21,10 +25,70 @@
   },
   "auto_ui_in": null,
   "qspi": null,
+  "trace": {
+    "file": "tt06_tt_um_histefan_top_trace.vgch.zst",
+    "sha256": "d66c4a1cc0181358303be64be60cf280050e8e0282847930eeca1b5604326a36",
+    "bytes": 51289,
+    "blocks": 91,
+    "clocks": 1512814411,
+    "uo_out_xxh3_128": "e79ba18d1ae3968f3f1dadd74173bf54",
+    "uo_out_xxh3_128_clocks": [
+      0,
+      33554432
+    ],
+    "fast_path": true
+  },
+  "samplers": {
+    "centre-v1": {
+      "sampler_status": "ok",
+      "frames": 3597,
+      "distinct_frames": 189,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": false,
+        "frame_clocks": 420000,
+        "mode_frame_clocks": 420000,
+        "outside": 1119,
+        "suggested_offset": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "tb-v1": {
+      "sampler_status": "ok",
+      "frames": 3597,
+      "distinct_frames": 189,
+      "mode": "640x480@60",
+      "width": 640,
+      "height": 480,
+      "clocks_per_pixel": 1.0,
+      "window": {
+        "exact": true,
+        "frame_clocks": 420000,
+        "line_clocks": 800,
+        "lines": 525,
+        "mode_line_clocks": 800,
+        "mode_lines": 525
+      }
+    }
+  },
+  "tb_v1": {
+    "state": "current",
+    "trace_sha": "d66c4a1cc0181358303be64be60cf280050e8e0282847930eeca1b5604326a36",
+    "dropped": false
+  },
+  "tb_v1_check": "match",
+  "derive_cpu_seconds": 4.192,
+  "published": true,
   "timing": {
     "status": "ok",
     "clock_hz": 25179000,
     "first_sync_clock": 11,
+    "capture_after_clock": 1703936,
     "hsync_active_low": true,
     "vsync_active_low": true,
     "line_clocks": 800,
@@ -57,8 +121,8 @@
     "long_lines": 0,
     "clocks_simulated": 1512814411,
     "sim_seconds": 60.082,
-    "wall_seconds": 609.0,
-    "clocks_per_wall_second": 2483949,
+    "wall_seconds": 498.2,
+    "clocks_per_wall_second": 3036550,
     "ffmpeg_status": 0,
     "audio_driven": true,
     "audio_transitions": 0,
@@ -72,7 +136,7 @@
     },
     "tt06_tt_um_histefan_top_10s.webm": {
       "bytes": 58281,
-      "sha256": "99d97a0709c17aa357d345808e33694421634e3b94895241a698f115e32eed31"
+      "sha256": "ba9043a55b32ef55997fa7fc6db1ebc4e71490c43e8b7629989b7e3a14831280"
     },
     "tt06_tt_um_histefan_top_30s.mp4": {
       "bytes": 133500,
@@ -80,7 +144,7 @@
     },
     "tt06_tt_um_histefan_top_30s.webm": {
       "bytes": 184243,
-      "sha256": "680abd0f82d4d19c904f6e4e41c34165f42aa9f7777e4bf38a9c431f68ce52cd"
+      "sha256": "c6d28495de74a4d36b76cd7406c3bd8a48bcff33fa0538f39cd779613274d19c"
     },
     "tt06_tt_um_histefan_top_60s.mp4": {
       "bytes": 248597,
@@ -88,7 +152,7 @@
     },
     "tt06_tt_um_histefan_top_60s.webm": {
       "bytes": 292014,
-      "sha256": "5c8f3c5c9c056740e6a515d908cc8bb213d7d895b8aa20dfe7c9312aad296efa"
+      "sha256": "73cf672d5d25201007bbcbc49547ff4328fb2a176ee53e4621ff8fcaaa35a721"
     },
     "tt06_tt_um_histefan_top_contact.png": {
       "bytes": 12150,
@@ -103,14 +167,11 @@
       "sha256": "b51c2c12083af0faf79c270d062ee4f018d25c2bf3542cfdcd75a18971de47f3"
     }
   },
-  "build_log_tail": "_histefan_top/repo/src/draw_border.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/draw_snake.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/collision.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/rgb_select.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/snake_control.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/random_position.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/snake_update_trigger.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/snake.v\nmake: Entering directory '/home/ttvga/ttvga/work/tt06/tt_um_histefan_top/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a    -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/tt06/tt_um_histefan_top/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.503 MB sources in 581 modules, into 0.140 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 11.134 s (elab=0.028, cvt=0.032, bld=11.029); cpu 0.105 s on 1 threads; allocated 27.953 MB\n[exit 0]\n",
-  "sim_log_tail": "\n$ /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/build/Vtop --clock-hz 25179000 --seconds 60.0 --calib-seconds 1.0 --out /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg --inputs /home/ttvga/ttvga/overrides/tt06/tt_um_histefan_top.inputs\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.950 fps\ntb: ok: 3597 frames (189 distinct, 0 uniform, 4 colours, 0.004% of pixels change per frame, 3.6% ever), 1512814411 clocks in 609.0s wall (2.48 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm -t 30 -c copy /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm -t 10 -c copy /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -ss 5.000 -t 8.000 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_preview.gif\n[exit 0]\n",
-  "finished": "2026-09-16T23:36:02+00:00",
+  "build_log_tail": "/src/random_position.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/snake_update_trigger.v /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/repo/src/snake.v\nmake: Entering directory '/home/ttvga/ttvga/work/tt06/tt_um_histefan_top/build'\ng++  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -O2  -c -o tb.o /home/ttvga/ttvga/harness/tb.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated.cpp\ng++ -Os  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o verilated_threads.o /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp\npython3 /home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp\ng++ -O2  -I.  -MMD -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include -I/home/ttvga/ttvga/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -std=c++17 -I/home/ttvga/ttvga/tools/vgacap-src/include   -c -o Vtop__ALL.o Vtop__ALL.cpp\ng++    tb.o verilated.o verilated_threads.o Vtop__ALL.a   /home/ttvga/ttvga/tools/vgacap-build/libvgacap_trace.a /home/ttvga/ttvga/tools/vgacap-build/libvgacap_stream.a /home/ttvga/ttvga/tools/vgacap-build/third_party/libvgacap_zstd.a -pthread  -pthread -lpthread -latomic   -o Vtop\nrm Vtop__ALL.verilator_deplist.tmp\nmake: Leaving directory '/home/ttvga/ttvga/work/tt06/tt_um_histefan_top/build'\n- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\n- Verilator: Built from 0.503 MB sources in 581 modules, into 0.140 MB in 6 C++ files needing 0.000 MB\n- Verilator: Walltime 12.750 s (elab=0.027, cvt=0.030, bld=12.658); cpu 0.092 s on 1 threads; allocated 28.039 MB\n[exit 0]\n",
+  "sim_log_tail": "nds 60.0 --calib-seconds 1.0 --out /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out --ffmpeg /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg --inputs /home/ttvga/ttvga/overrides/tt06/tt_um_histefan_top.inputs --trace /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/tt06_tt_um_histefan_top_trace.vgch.zst --meta project=tt06/tt_um_histefan_top --meta override=tt06/tt_um_histefan_top.json sha256:9c5eda525b26 --meta simulator=Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod) --meta harness=59f0c3ec757cf23f\ntb: sync at clock 1703936: line 800 clocks, 525 lines, hsync active-low, vsync active-low, mode 640x480@60, 1.000 clk/px, 640x480 @ 59.950 fps\ntb: ok: 3597 frames (189 distinct, 0 uniform, 4 colours, 0.004% of pixels change per frame, 3.6% ever), 1512814411 clocks in 498.2s wall (3.04 Mclk/s)\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 12M -bufsize 24M -an -force_key_frames 30,10 -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/out/capture.avi -vf scale=iw*2:ih*2:flags=neighbor,scale=out_range=tv:out_color_matrix=bt709 -c:v libvpx-vp9 -crf 36 -b:v 12M -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -deadline good -cpu-used 4 -row-mt 1 -threads 4 -tile-columns 2 -force_key_frames 30,10 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -t 30 -c copy -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_30s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm -t 30 -c copy /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_30s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -t 10 -c copy -movflags +faststart /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_10s.mp4\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.webm -t 10 -c copy /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_10s.webm\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -frames:v 1 -vf scale=iw/2:-1 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_poster.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -vf select='not(mod(n\\,224))',scale=iw/4:-1,tile=4x4:padding=6:margin=6:color=0xd8d5e0 -frames:v 1 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_contact.png\n[exit 0]\n\n$ /home/ttvga/ttvga/tools/ffmpeg/bin/ffmpeg -hide_banner -loglevel error -y -cpucount 2 -ss 5.000 -t 8.000 -i /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_60s.mp4 -vf fps=12,scale=320:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none -r 12 -loop 0 /home/ttvga/public_html/tt06/tt_um_histefan_top/tt06_tt_um_histefan_top_preview.gif\n[exit 0]\n",
+  "derive_log_tail": "derive /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/tt06_tt_um_histefan_top_trace.vgch.zst -> /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch (stem tt06_tt_um_histefan_top, samplers centre-v1 tb-v1)\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool info /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/tt06_tt_um_histefan_top_trace.vgch.zst\nexit 0\n--- stdout\nversion: 2\nsample_bits: 43\nmode: 2\nclock_hz: 25179000\nsamples_per_clock: 2\nclock_bit: 42\nclock_first: 0\nsamples: 3025628822\nclocks: 1512814411\nblocks: 91\ntable_rebuilt: 0\nopen.project: tt06/tt_um_histefan_top\nopen.override: tt06/tt_um_histefan_top.json sha256:9c5eda525b26\nopen.simulator: Verilator 5.053 devel rev v5.052-80-g0bad0faca (mod)\nopen.harness: 59f0c3ec757cf23f\nopen.calib_seconds: 1.0\nopen.seconds: 60.0\nopen.layout: tt-um-43\nclose.capture_after_clock: 1703936\nclose.status: ok\nclose.frames: 3597\nclose.ffmpeg_status: 0\n$ /home/ttvga/ttvga/tools/vgacap-build/vgacap-sample /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/tt06_tt_um_histefan_top_trace.vgch.zst --out /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch --name tt06_tt_um_histefan_top --sampler centre-v1 --sampler tb-v1 --png-fd 8\nexit 0\n$ /home/ttvga/ttvga/tools/vgacap-build/tracetool uohash /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/tt06_tt_um_histefan_top_trace.vgch.zst\nexit 0\n--- stdout\nuo_out_xxh3_128_clocks: 0 33554432\nuo_out_xxh3_128: e79ba18d1ae3968f3f1dadd74173bf54\nderive done: error None, tb_v1_check match, pngs 378 written, 0 linked, cpu 4.19 s\n",
+  "publish_log_tail": "$ rsync -aH --delete --chmod=D0755,F0644 /home/ttvga/ttvga/work/tt06/tt_um_histefan_top/scratch/ /backups/ttvga-staging/tt06_tt_um_histefan_top.new/\n",
+  "finished": "2026-11-28T12:08:39+00:00",
   "verdict": "ok",
-  "reason": "189 distinct frames of 3597 (640x480@60, 640x480, 60.0 fps, 0.00% of pixels change per frame, 4 colours)",
-  "tb_v1": {
-    "state": "stale",
-    "trace_sha": null,
-    "dropped": false
-  }
+  "reason": "189 distinct frames of 3597 (640x480@60, 640x480, 60.0 fps, 0.00% of pixels change per frame, 4 colours)"
 }

@@ -1,0 +1,21 @@
+id: tt05/tt_um_wokwi_380409393770716161
+status: ok
+sampler: tb-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 416800
+frames: 3624
+distinct_frames: 1
+store: tt05_tt_um_wokwi_380409393770716161_tb-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 6559f683bd4ce7b55987ee5ed18306cf
+distinct:
+6559f683bd4ce7b55987ee5ed18306cf
+runs:
+0 3624 0 2060810 0

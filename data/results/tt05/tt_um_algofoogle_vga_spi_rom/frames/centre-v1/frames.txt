@@ -1,0 +1,27 @@
+id: tt05/tt_um_algofoogle_vga_spi_rom
+status: ok
+sampler: centre-v1
+sampler_status: ok
+pixel_format: rgb6
+width: 640
+height: 480
+mode: 640x480@60
+clock_hz: 25175000
+clocks_per_pixel: 1
+capture_after_clock: 1703936
+frame_clocks: 420000
+frames: 3596
+distinct_frames: 1
+store: tt05_tt_um_algofoogle_vga_spi_rom_centre-v1_frames.rgb6.zst
+store_length: 307200
+store_xxh3_128: 2c3fabed56e84a11627f0fea9323062e
+window_offset: 0 0
+porches: 48 33
+outside: 224
+suggested_offset: -1 0
+colour_changes: 73451896
+colour_changes_off_grid: 0
+distinct:
+2c3fabed56e84a11627f0fea9323062e
+runs:
+0 3596 0 2072666 0
