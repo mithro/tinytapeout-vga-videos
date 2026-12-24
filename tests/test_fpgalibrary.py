@@ -102,11 +102,6 @@ def _unknown_entry(d):
     d["designs"][0]["future_key"] = 1
 
 
-def _no_synthesis_differs(d):
-    for entry in d["designs"]:
-        entry.pop("synthesis_differs", None)
-
-
 D0 = ["designs", 0]
 P0 = "ttsky25b/tt_um_lukasdragoste_vga_patterns"
 CASES = [
@@ -185,14 +180,14 @@ CASES = [
     ("synthesis-differs-int-0", _set(D0 + ["synthesis_differs"], 0), "designs[0].synthesis_differs"),
     ("synthesis-differs-int-1", _set(D0 + ["synthesis_differs"], 1), "designs[0].synthesis_differs"),
     ("synthesis-differs-list", _set(D0 + ["synthesis_differs"], []), "designs[0].synthesis_differs"),
+    ("synthesis-differs-missing", _delete(D0 + ["synthesis_differs"]), "designs[0].synthesis_differs"),
 ]
 ALLOWED = [
     ("unknown-top-key", _unknown_top),
     ("unknown-entry-key", _unknown_entry),
     ("pdk-latches-true", _set(D0 + ["pdk_latches"], True)),
     ("pdk-latches-false", _set(D0 + ["pdk_latches"], False)),
-    # Ruling CH: optional for now; absent, true, false and null all pass.
-    ("synthesis-differs-absent", _no_synthesis_differs),
+    # Ruling CH: required; true, false and null all pass.
     ("synthesis-differs-true", _set(D0 + ["synthesis_differs"], True)),
     ("synthesis-differs-false", _set(D0 + ["synthesis_differs"], False)),
     ("synthesis-differs-null", _set(D0 + ["synthesis_differs"], None)),
@@ -287,6 +282,21 @@ def test_cli_reports_missing_pdk_latches(tmp_path, capsys):
     path.write_text(json.dumps(bad))
     assert cli.main(["fpga-library-check", str(path)]) == 1
     assert "designs[2].pdk_latches: missing" in capsys.readouterr().out
+
+
+def test_fixture_has_synthesis_differs(doc):
+    """Ruling CH: the key is required, so every fixture entry carries it, with all three values."""
+    values = [entry["synthesis_differs"] for entry in doc["designs"]]
+    assert values == [None, False, None, True, None]
+
+
+def test_cli_reports_missing_synthesis_differs(tmp_path, capsys):
+    bad = json.loads((FIXTURE / "fpga-library.json").read_text())
+    del bad["designs"][2]["synthesis_differs"]
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad))
+    assert cli.main(["fpga-library-check", str(path)]) == 1
+    assert "designs[2].synthesis_differs: missing" in capsys.readouterr().out
 
 
 def test_cli_reports_pdk_latches_type(tmp_path, capsys):
