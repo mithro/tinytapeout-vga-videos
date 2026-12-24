@@ -31,6 +31,8 @@ ROWS = [
     ("tt05_flappy_vga_cutout1", "tt05", "tt_um_flappy_vga_cutout1",
      "Flappy VGA", "Tiny Tapeout Contributor", "timing-fail", 17080000, None, 0, "ok", True),
 ]
+# `synthesis_differs` by row (Ruling CH); every other row is null, so the fixture holds all three values.
+SYNTHESIS_DIFFERS = {1: False, 3: True}
 
 
 def entry(row: int, spec: tuple) -> dict:
@@ -69,6 +71,8 @@ def entry(row: int, spec: tuple) -> dict:
         "validation": "none",
         "verdict": verdict,
         "qspi": "none",
+        "pdk_latches": False,
+        "synthesis_differs": SYNTHESIS_DIFFERS.get(row),
         "poster": f"{base}_poster.png" if media else None,
         "preview_gif": f"{base}_preview.gif" if media else None,
         "video_10s_webm": f"{base}_10s.webm" if media else None,
