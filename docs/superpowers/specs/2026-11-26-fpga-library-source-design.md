@@ -22,7 +22,7 @@ These rulings bind this spec.
 | AF | Only pins in `_fo_ui_driven` get the 1 ms output-low discharge. Every other released pin goes straight to `Pin.IN` with the pull-down and is never made an output. The E9 input-enable workaround (PADS_BANK0 `GPIOn.IE = 0`) is used only if the hardware check shows the discharge alone is not enough. |
 | AG | `safe.py:99` reads `0xd0000020` as the SIO output-enable register. That is `GPIO_OE` on the RP2040, but on the RP2350 it is the write-only `GPIO_OUT_CLR`; the RP2350's `GPIO_OE` is `0xd0000030`. A separate fpgas.online-tt PR, before the daemon's library work, picks the register by chip, with a test, and keeps `SAFE_CODE`'s structure. |
 | BJ | Entries carry a bool `pdk_latches`: true when the design uses PDK latch or clock-gate cells. The publisher writes it on every entry, and it is required like every other key: it was optional only while the readers were deployed, and became required once the published index carried it on all 357 entries (2026-11-27). When true, both UIs show the warn badge `PDK latch cells: may not behave as on silicon`, which never disables Load. Provenance: on 2026-11-27, about 08:35 local, the FPGA session asked the owner, as item 4 of a numbered list, "Should the 11 latch-cell designs be listed with a warning, or stay unpublished as now?" The owner replied "(4) Yes." Because it was an either/or question, the FPGA session read that as "list with a warning" and said so back to the owner, who made no correction. The owner then confirmed it directly on 2026-11-27, in the controller session (AskUserQuestion answer: "List with the warning"). |
-| CH | Entries may carry `synthesis_differs`, a nullable bool, per `bin_sha256`, from the FPGA harness's ([tt-harness-fpga-vga](https://github.com/mithro/tt-harness-fpga-vga)) committed fpga-4 hardware record (the 2026-11-27 run). That run compared the board capture against two [Verilator](https://www.veripool.org/verilator/) simulations with the fpga-4 stimulus (`ui_in` 0, `uio_in` 0xc0, reset released after 10 clocks): the RTL simulation (the harness's published reference, the same RTL the preview is rendered from) and a simulation of the build's synthesised [Yosys](https://yosyshq.net/yosys/) netlist. `true`: a non-exact capture of this `bin_sha256` whose cause is "synthesis differs", because the netlist simulation reproduces every capture exactly and the RTL simulation does not. `false`: an exact capture of this `bin_sha256` against the RTL reference. `null`: not checked, because there is no record for this `bin_sha256`, or the capture is non-exact with another cause. `null` is the common case, and unlike `pdk_latches` the key is nullable. When `true`, both UIs show the warn badge `Board picture may differ from the preview`, which never disables Load; `false`, `null`, absent and any non-boolean value show no badge. Rollout follows Ruling BJ: (a) the spec, the checker, the site and the Commander accept the key as optional, readers treat absent as `null`, and the checker refuses any value that is not `true`, `false` or `null`; (b) the FPGA session publishes it on every entry once all four step (a) pieces are live; (c) a later step makes it required. Provenance: on 2026-11-28, a few minutes before 12:20Z, the owner typed in the FPGA session's terminal "(1) yes (2) yes", answering that session's question "(2) What to do about 13 designs where the board doesn't match the preview? ... (a) Flag them: keep them in the library with a warning that the picture may differ from the preview ... My recommendation: (a) now". So the owner decided "keep the 13 and flag them". The key name `synthesis_differs`, the nullable definition and the badge text are the FPGA session's proposal, accepted by the controller; they are not the owner's words. The answer reached the controller through the FPGA session, not directly from the owner. |
+| CH | Entries carry `synthesis_differs`, a nullable bool, per `bin_sha256`, from the FPGA harness's ([tt-harness-fpga-vga](https://github.com/mithro/tt-harness-fpga-vga)) committed fpga-4 hardware record (the 2026-11-27 run). That run compared the board capture against two [Verilator](https://www.veripool.org/verilator/) simulations with the fpga-4 stimulus (`ui_in` 0, `uio_in` 0xc0, reset released after 10 clocks): the RTL simulation (the harness's published reference, the same RTL the preview is rendered from) and a simulation of the build's synthesised [Yosys](https://yosyshq.net/yosys/) netlist. `true`: a non-exact capture of this `bin_sha256` whose cause is "synthesis differs", because the netlist simulation reproduces every capture exactly and the RTL simulation does not. `false`: an exact capture of this `bin_sha256` against the RTL reference. `null`: not checked, because there is no record for this `bin_sha256`, or the capture is non-exact with another cause. `null` is the common case, and unlike `pdk_latches` the key is nullable. When `true`, both UIs show the warn badge `Board picture may differ from the preview`, which never disables Load; `false`, `null`, absent and any non-boolean value show no badge. The publisher writes it on every entry, and it is required like every other key, with the value `true`, `false` or `null`. Rollout followed Ruling BJ: (a) the spec, the checker, the site and the Commander accepted the key as optional, readers treated absent as `null`, and the checker refused any value that is not `true`, `false` or `null` (live 2026-11-28); (b) the FPGA session published it on every entry (the index generated 2026-12-24T05:24:25Z: 357 entries, 13 `true`, 169 `false`, 175 `null`); (c) the key became required. Provenance: on 2026-11-28, a few minutes before 12:20Z, the owner typed in the FPGA session's terminal "(1) yes (2) yes", answering that session's question "(2) What to do about 13 designs where the board doesn't match the preview? ... (a) Flag them: keep them in the library with a warning that the picture may differ from the preview ... My recommendation: (a) now". So the owner decided "keep the 13 and flag them". The key name `synthesis_differs`, the nullable definition and the badge text are the FPGA session's proposal, accepted by the controller; they are not the owner's words. The answer reached the controller through the FPGA session, not directly from the owner. |
 
 ## Why
 
@@ -177,8 +177,7 @@ Every key is required.
 
 ### Entry keys
 
-Every key is required, except `synthesis_differs` for now (Ruling CH): readers accept it absent and
-treat that as null. Every other key whose type allows null is still present.
+Every key is required. A key whose type allows null is still present.
 
 | Key | Type | Rule |
 |---|---|---|
@@ -801,6 +800,7 @@ the last ETag the archive sent, and reads at most 4 MiB. The JSON is parsed with
     - 3: requires `pdk_latches`, so no copy carries the old default (Ruling BJ).
     - 4: adds `synthesis_differs`, kept as `null` when absent and never defaulted to `false`,
       which would mean "checked and exact" (Ruling CH).
+    - 5: requires `synthesis_differs`, so no copy carries the `null` default (Ruling CH).
   - It is fresh for 300 s.
   - If the archive fails, the last good copy is served for up to 24 h, with the header
     `X-TTSite-Library-Stale: <age>`.
@@ -1087,13 +1087,15 @@ For `pdk_latches` (Ruling BJ), the readers went first: the site, with its cache 
 bumped (`NORMALISE_VERSION` 2), and the Commander, then an index that sets the key on every
 entry. Only then did the readers make the key required (`NORMALISE_VERSION` 3).
 
-For `synthesis_differs` (Ruling CH), the readers go first again: this spec, the checker ([ttvga/fpgalibrary.py](../../../ttvga/fpgalibrary.py)), the
+For `synthesis_differs` (Ruling CH), the readers went first again: this spec, the checker ([ttvga/fpgalibrary.py](../../../ttvga/fpgalibrary.py)), the
 [site](https://github.com/fpgas-online/fpgas.online-site)
 (`NORMALISE_VERSION` 4, keeping `null` for an absent key, never `false`) and the
-[Commander](https://github.com/fpgas-online/tt-commander-app) accept
-the key as optional (step a); the FPGA session then publishes it on every entry (step b). It stays
-optional until step (c), a later step that makes it required on every entry, with the value `true`,
-`false` or `null`.
+[Commander](https://github.com/fpgas-online/tt-commander-app) accepted
+the key as optional (step a); the FPGA session then published it on every entry (step b,
+2026-12-24). Only then did the checker and the readers make it required on every entry, with the
+value `true`, `false` or `null` (step c): the checker reports a missing key, the site drops an entry
+without it (`NORMALISE_VERSION` 5, site [#326](https://github.com/fpgas-online/fpgas.online-site/pull/326)) and the Commander's `LibraryEntry` type no longer
+marks it optional (Commander [#24](https://github.com/fpgas-online/tt-commander-app/pull/24)).
 6. **Hardware check** (section 9).
 
 | Deployed | Not yet | Result |
@@ -1119,7 +1121,7 @@ optional until step (c), a later step that makes it required on every entry, wit
 - NaN and Infinity are refused;
 - `ui_in` with bits outside the mask is refused;
 - `pdk_latches` is required and must be a bool (Ruling BJ);
-- `synthesis_differs` may be absent, and when present must be `true`, `false` or `null` (Ruling CH);
+- `synthesis_differs` is required and must be `true`, `false` or `null` (Ruling CH);
 - non-contiguous shuttles are refused;
 - `--bins` mismatches are reported.
 
@@ -1200,11 +1202,14 @@ releases bit 0.
   with `pdk_latches: must be a bool`, and a copy cached by an older normaliser fetched in full,
   not revived by a 304;
 - `synthesis_differs` (Ruling CH), in [tests/test_library.py](https://github.com/fpgas-online/fpgas.online-site/blob/main/tests/test_library.py)
-  `test_normalise_fixture_keeps_all_in_order_and_adds_base_url` (an absent key stays `null`, never
-  `false`), `test_normalise_keeps_synthesis_differs` (`true`, `false` and `null` kept),
-  `test_normalise_drops_entry_with_non_bool_synthesis_differs` (dropped with
-  `synthesis_differs: must be true, false or null`) and `test_index_key_names_the_normaliser_version`
-  (`NORMALISE_VERSION` 4).
+  `test_normalise_fixture_keeps_all_in_order_and_adds_base_url` (every fixture entry carries it,
+  with `null`, `false` and `true`, each kept), `test_normalise_keeps_synthesis_differs` (`true`,
+  `false` and `null` kept), `test_normalise_drops_entry_missing_synthesis_differs` (dropped with
+  `synthesis_differs: missing`), `test_normalise_drops_entry_with_non_bool_synthesis_differs`
+  (dropped with `synthesis_differs: must be true, false or null`),
+  `test_index_key_names_the_normaliser_version` (`NORMALISE_VERSION` 5) and
+  `test_index_copy_from_an_older_normaliser_is_fetched_in_full` (a copy under the v3 or v4 key is
+  fetched in full).
 
 **`tests/test_views.py`**, with the fake daemon (`monkeypatch` on `ttsite.daemon`):
 
@@ -1241,9 +1246,11 @@ before the validation badges.
 - warnings that never disable Load;
 - the latch badge only for a real `true`;
 - `synthesis_differs` (Ruling CH), in [src/model/fpgaLibrary.spec.ts](https://github.com/fpgas-online/tt-commander-app/blob/fpgas-online/src/model/fpgaLibrary.spec.ts)
-  (PR #16): `synthesis_differs true gives a warn badge; every other value
-  gives none`, `synthesis_differs badge comes after pdk_latches and before validation` and
-  `a synthesis_differs design is medium danger, never high`.
+  (PR [#16](https://github.com/fpgas-online/tt-commander-app/pull/16) and [#24](https://github.com/fpgas-online/tt-commander-app/pull/24)): `synthesis_differs true gives a warn badge; every other value
+  gives none`, `synthesis_differs badge comes after pdk_latches and before validation`,
+  `a synthesis_differs design is medium danger, never high` and `synthesis_differs is required
+  (Ruling CH, step c), but an absent key still shows no badge` (its `@ts-expect-error` fails the
+  typecheck while the key is optional).
 
 ### Hardware check (one FabricFox board, after Tim's deploys)
 
